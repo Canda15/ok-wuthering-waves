@@ -1,0 +1,312 @@
+"""生成已安装的 Windows 便携包，使用同一部署提交验收和发布。"""
+
+import argparse
+import hashlib
+from importlib import metadata
+import json
+import os
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://github.com/Canda15/nono-update.git"
+ARCHIVE = "NoNo-win32-portable.zip"
+
+
+def run(command, cwd, *, capture=False, timeout=1800, env=None):
+    if env is None:
+        env = dict(os.environ, PYTHONUTF8="1")
+    if str(command[0]).lower().endswith("nono.exe"):
+        # 安装与包内验收只写隔离目录，在当前权限下运行，避免构建工具弹出 UAC 对话框。
+        env = dict(env, __COMPAT_LAYER="RunAsInvoker")
+        for key in ("VIRTUAL_ENV", "PYTHONHOME", "PYTHONPATH", "PIP_TARGET", "PIP_PREFIX"):
+            env.pop(key, None)
+    process = subprocess.run(command, cwd=cwd, check=True, capture_output=capture, timeout=timeout,
+                             env=env, encoding="utf-8", errors="replace", creationflags=subprocess.CREATE_NO_WINDOW)
+    return process.stdout.strip() if capture else None
+
+
+def git(root, *arguments):
+    # 打包会在源码树下创建多个独立仓库，残缺的子仓库不能回退到上级源码库。
+    env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(root.resolve().parent), PYTHONUTF8="1")
+    return run(["git", "-c", "core.autocrlf=false", "-c", "core.longpaths=true",
+                "-c", "user.name=NoNo", "-c", "user.email=build@users.noreply.github.com",
+                *arguments], root, capture=True, env=env)
+
+
+def bare_git(repository, *arguments):
+    if (not (repository / "HEAD").is_file() or not (repository / "refs").is_dir()
+            or not (repository / "objects").is_dir()):
+        raise ValueError(f"便携包的裸仓库不完整：{repository}")
+    option = "--git-dir=" + str(repository.resolve())
+    if git(repository, option, "rev-parse", "--is-bare-repository") != "true":
+        raise ValueError(f"便携更新目录不是裸仓库：{repository}")
+    return git(repository, option, *arguments)
+
+
+def source_git_state():
+    git_dir = Path(git(ROOT, "rev-parse", "--absolute-git-dir"))
+    return ((git_dir / "config").read_bytes(), (git_dir / "HEAD").read_bytes(), git(ROOT, "show-ref"),
+            git(ROOT, "status", "--porcelain"))
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def release_notes(tag):
+    from selfhost.versioning import unbranded_tag
+    upstream = read_json(ROOT / ".github/nono-upstream.json")["tag"]
+    if unbranded_tag(tag) != upstream:
+        raise ValueError(f"发行标签 {tag} 与本次实际集成的上游 {upstream} 不符")
+    sys.path.insert(0, str(ROOT / ".github/scripts"))
+    from generate_release_notes import read_changelog_section
+    changelog = ROOT / "CHANGELOG.zh-CN.md"
+    notes = read_changelog_section(changelog, tag) or read_changelog_section(changelog, upstream)
+    if not notes:
+        raise ValueError(f"更新说明缺少 {tag} 或 {upstream} 的正文")
+    return notes + "\n"
+
+
+def prepare_snapshot(snapshot, tag, release_history=False):
+    if snapshot.exists():
+        raise FileExistsError(snapshot)
+    snapshot.mkdir(parents=True)
+    git(snapshot, "init", "--initial-branch=master")
+    source_commit = git(ROOT, "rev-parse", "HEAD")
+    source_metadata = {"schema_version": 1, "release_tag": tag, "source_commit": source_commit}
+    paths = (ROOT / "deploy.txt").read_text(encoding="utf-8").splitlines()
+    generated = {"ok", "pyappify", "selfhost/NoNo.exe"}
+    sources = [path for path in paths if path and path not in generated]
+    dirty = git(ROOT, "status", "--porcelain", "--", *sources, "selfhost", "launcher", "deploy.txt",
+                "scripts/build_runtime.ps1", "scripts/build_launcher.ps1", "scripts/portable.py",
+                ".github/nono-upstream.json", ".github/scripts/generate_release_notes.py")
+    if dirty:
+        raise ValueError(f"部署源码或构建入口含未提交内容，无法将制品对应到 {source_commit}：\n{dirty}")
+    parent = None
+    if release_history:
+        # 镜像的部署提交与源码提交不同，重跑时根据来源记录复用既有标签。
+        refs = git(snapshot, "ls-remote", "--refs", ORIGIN, f"refs/tags/{tag}")
+        if refs:
+            git(snapshot, "fetch", "--no-tags", "--depth=1", ORIGIN, f"refs/tags/{tag}:refs/tags/{tag}")
+            git(snapshot, "switch", "--detach", tag)
+            if read_json(snapshot / "selfhost/build-source.json") != source_metadata:
+                raise ValueError(f"镜像上的 {tag} 已由其它源码发布")
+            return
+        git(snapshot, "fetch", "--no-tags", "--depth=1", "--filter=blob:none", ORIGIN, "refs/heads/main")
+        parent = git(snapshot, "rev-parse", "FETCH_HEAD")
+    # 从提交对象提取部署白名单，避免候选打包期间工作区同时发生修改。
+    with tempfile.TemporaryFile() as source_zip:
+        subprocess.run(["git", "archive", "--format=zip", source_commit, "--", *sources], cwd=ROOT,
+                       check=True, stdout=source_zip)
+        source_zip.seek(0)
+        with zipfile.ZipFile(source_zip) as archived:
+            archived.extractall(snapshot)
+    (snapshot / "selfhost").mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / "selfhost/NoNo.exe", snapshot / "selfhost/NoNo.exe")
+    write_json(snapshot / "selfhost/build-source.json", source_metadata)
+
+    # 只从本次锁定的环境复制依赖，框架文件从已安装发行包 RECORD 取出。
+    lockfile = (snapshot / "requirements.txt").read_text(encoding="utf-8")
+    for package, module in (("ok-script", "ok"), ("pyappify", "pyappify")):
+        versions = re.findall(r"(?im)^" + package + r"(?:\[[^\]]+\])?==([^\s;]+)", lockfile)
+        dist = metadata.distribution(package)
+        if versions != [dist.version]:
+            raise ValueError(f"{package} 的安装版本 {dist.version} 与依赖锁 {versions} 不符")
+        for record in dist.files or ():
+            if record.parts[0] != module or "__pycache__" in record.parts or record.suffix == ".pyc":
+                continue
+            file = snapshot / record
+            file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(dist.locate_file(record), file)
+    run([sys.executable, "-I", "-B", "-m", "ok.update.inline_ok_requirements", "--tag", tag], snapshot)
+    shutil.copyfile(ROOT / "selfhost/versioning.py", snapshot / "pyappify/nono_versioning.py")
+    git(snapshot, "apply", "--whitespace=nowarn", str(ROOT / "launcher/pyappify-python.patch"))
+    # 官方 helper 会处理快照内的 requirements 与版本号；部署清单只供构建使用。
+    manifest = snapshot / "deploy.txt"
+    manifest.unlink(missing_ok=True)
+    git(snapshot, "add", "-f", "--all")
+    tree = git(snapshot, "write-tree")
+    parents = ["-p", parent] if parent else []
+    commit = git(snapshot, "commit-tree", tree, *parents, "-m", f"feat: 发布 {tag} 的部署快照")
+    git(snapshot, "update-ref", "HEAD", commit)
+    git(snapshot, "tag", tag)
+
+
+def profile_for_local(path, mirror):
+    content = (ROOT / "pyappify.yml").read_text(encoding="utf-8")
+    if content.count(ORIGIN) != 1:
+        raise ValueError("便携包必须配置自己的唯一更新源")
+    # 本地文件协议不支持 libgit2 的浅拉取；测试镜像只有本次构建的两个标签。
+    path.write_text(content.replace(ORIGIN, mirror).replace("keep_releases: 30", "keep_releases: null"),
+                    encoding="utf-8")
+
+
+def setup(folder, tag):
+    # 与官方完整包相同，实际调用启动器安装、更新依赖与应用状态。
+    try:
+        run([str(folder / "NoNo.exe"), "-c", "setup", "-p", "China", "--setup-version", tag], folder, capture=True)
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(f"启动器退出码 {error.returncode}：{(error.stderr or error.stdout)[-2200:]}") from error
+    app = folder / "data/apps/NoNo"
+    state = read_json(app / "app.json")
+    if not state["installed"] or state["current_version"] != tag:
+        raise RuntimeError(f"启动器没有安装目标版本 {tag}")
+    if bare_git(app / "repo", "rev-parse", "HEAD") != bare_git(app / "repo", "rev-parse", tag + "^{commit}"):
+        raise RuntimeError("安装状态与实际 Git 检出不一致")
+    return app
+
+
+def probe(app):
+    work = app / "working"
+    exe = work / "selfhost/NoNo.exe"
+    # 通过 Windows 查询当前进程映像，同时验证部署包与固定用户目录。
+    code = """import ctypes, json, os, pathlib, sys
+import cv2, openvino, PySide6.QtCore, ok, pyappify
+from config import config
+from src.gui.CharacterCodeTab import CharacterCodeTab
+from src.char.CustomCharLoader import load_team_char_class
+from src.nono.input_modes import NonoInteraction, PostMessageTestInteraction
+from src.task.RedeemCodeTask import RedeemCodeTask
+from ok.ui.qt.child_session.child_session_tab import ChildSessionTab
+from pyappify.versions import is_release_version, sort_version_tags
+assert config['windows']['interaction'] == [NonoInteraction, PostMessageTestInteraction]
+assert ['src.gui.CharacterCodeTab', 'CharacterCodeTab'] in config['custom_tabs']
+assert ['src.task.RedeemCodeTask', 'RedeemCodeTask'] in config['onetime_tasks']
+assert config['child_session'] and config['browser']
+s = ctypes.create_unicode_buffer(32768)
+ctypes.windll.kernel32.GetModuleFileNameW(None, s, len(s))
+assert is_release_version('v3.8.18-xmod') and not is_release_version('v3.8.18-beta.1-xmod')
+assert sort_version_tags(['v3.8.18-xmod.2', 'v3.8.18-xmod.10'])[0].endswith('.10')
+modules = [ok, pyappify, sys.modules[CharacterCodeTab.__module__], sys.modules[RedeemCodeTask.__module__],
+           sys.modules[NonoInteraction.__module__], sys.modules[ChildSessionTab.__module__]]
+print(json.dumps([s.value, sys.executable, sys.prefix, os.environ['NONO_USER_DATA_ROOT'], *[m.__file__ for m in modules]]))"""
+    result = json.loads(run([str(exe), "-c", code], work, capture=True).splitlines()[-1])
+    image, executable, prefix, user_root, *modules = map(Path, result)
+    if (image != exe or executable != exe or prefix != app / "python" or user_root != app / "user-data"
+            or any(not module.is_relative_to(work) for module in modules)):
+        raise RuntimeError(f"实际业务进程、运行时或用户目录错误 {result}")
+    return user_root
+
+
+def pack(snapshot, folder, tag, output):
+    folder.mkdir()
+    shutil.copyfile(ROOT / "build/launcher-dist/NoNo.exe", folder / "NoNo.exe")
+    # setup 在安装依赖后会从 working 再读取一次来源；安装镜像也必须指向本机。
+    seed = folder.parent / "setup-mirror"
+    git(folder.parent, "clone", "--quiet", "--depth=1", "--branch", tag, snapshot.as_uri(), str(seed))
+    profile_for_local(seed / "pyappify.yml", seed.as_uri())
+    git(seed, "add", "pyappify.yml")
+    git(seed, "commit", "-m", "other: 使用本地便携包安装镜像")
+    git(seed, "tag", "--force", tag)
+    profile_for_local(folder / "pyappify.yml", seed.as_uri())
+    app = setup(folder, tag)
+    probe(app)
+    # 安装镜像的唯一替换是本地更新地址；交付使用原始部署提交与正式配置。
+    (app / "repo").rename(folder.parent / "setup-repo")
+    git(folder, "clone", "--quiet", "--bare", "--depth=1", "--branch", tag, snapshot.as_uri(), str(app / "repo"))
+    bare_git(app / "repo", "remote", "set-url", "origin", ORIGIN)
+    shutil.copyfile(ROOT / "pyappify.yml", folder / "pyappify.yml")
+    shutil.copyfile(snapshot / "pyappify.yml", app / "working/pyappify.yml")
+    git(snapshot, "--work-tree", str(app / "working"), "diff", "--exit-code", tag, "--")
+    if bare_git(app / "repo", "rev-parse", "HEAD") != git(snapshot, "rev-parse", f"{tag}^{{commit}}"):
+        raise RuntimeError("打包的更新锚点与部署提交不符")
+    state = read_json(app / "app.json")
+    for profile in state["profiles"]:
+        profile["git_url"] = ORIGIN
+    state["keep_releases"] = 30
+    write_json(app / "app.json", state)
+    output.mkdir(parents=True, exist_ok=True)
+    archive = output / ARCHIVE
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=3) as target:
+        for entry in (folder / "NoNo.exe", folder / "pyappify.yml", app / "app.json", app / "working",
+                      app / "python", app / "repo"):
+            files = entry.rglob("*") if entry.is_dir() else (entry,)
+            for file in files:
+                # ZIP 必须包含空目录。Git 即使使用 packed-refs，也要求 refs/ 存在。
+                if ("__pycache__" not in file.parts and file.suffix != ".pyc"
+                        and file.name != ".pip_update_needed.tmp"):
+                    target.write(file, file.relative_to(folder))
+    with archive.open("rb") as source:
+        digest = hashlib.file_digest(source, "sha256").hexdigest()
+    (output / "NoNo-win32-sha256.txt").write_text(f"{digest}  {ARCHIVE}\n", encoding="utf-8")
+    return archive
+
+
+def verify_update(archive, snapshot, folder, tag):
+    from selfhost.versioning import branded_tag, require_version_tag, unbranded_tag
+    revision = require_version_tag(tag, branded=True).revision + 1
+    candidate = branded_tag(unbranded_tag(tag), revision)
+    folder.mkdir()
+    with zipfile.ZipFile(archive) as package:
+        package.extractall(folder)
+    app = folder / "data/apps/NoNo"
+    if bare_git(app / "repo", "rev-parse", f"{tag}^{{commit}}") != git(snapshot, "rev-parse", f"{tag}^{{commit}}"):
+        raise RuntimeError("解压后的裸库未保留原始部署提交")
+    user_root = probe(app)
+    team = user_root / "configs/custom_teams/test/team.json"
+    team.parent.mkdir(parents=True)
+    write_json(team, {"name": "便携升级验证"})
+    # 隔离镜像才建立这个测试版，正式部署工作树和正式 tag 都不作修改。
+    mirror = folder.parent / "update-test-mirror"
+    git(folder.parent, "clone", "--quiet", "--depth=1", "--branch", tag, snapshot.as_uri(), str(mirror))
+    url = mirror.as_uri()
+    profile_for_local(mirror / "pyappify.yml", url)
+    git(mirror, "add", "--all")
+    git(mirror, "commit", "-m", "other: 验证便携更新")
+    git(mirror, "tag", candidate)
+    # 当前版本与下一版的来源都切至本次验收镜像，避免接触用户的生产频道。
+    profile_for_local(folder / "pyappify.yml", url)
+    profile_for_local(app / "working/pyappify.yml", url)
+    state = read_json(app / "app.json")
+    for profile in state["profiles"]:
+        profile["git_url"] = url
+    state["keep_releases"] = None
+    write_json(app / "app.json", state)
+    bare_git(app / "repo", "remote", "set-url", "origin", url)
+    setup(folder, candidate)
+    probe(app)
+    if read_json(team) != {"name": "便携升级验证"}:
+        raise RuntimeError("升级未保留工坊用户配置")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tag", required=True)
+    parser.add_argument("--output", type=Path, default=ROOT / "dist")
+    parser.add_argument("--release-history", action="store_true", help="读取正式镜像对应的发布历史")
+    args = parser.parse_args()
+    sys.path.insert(0, str(ROOT))
+    from selfhost.versioning import require_version_tag
+    require_version_tag(args.tag, branded=True)
+    notes = release_notes(args.tag)
+    build = ROOT / "build"
+    build.mkdir(exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix="portable-", dir=build))
+    snapshot = stage / "snapshot"
+    print(f"构建目录 {stage}", flush=True)
+    before = source_git_state()
+    try:
+        prepare_snapshot(snapshot, args.tag, args.release_history)
+        archive = pack(snapshot, stage / "installed", args.tag, args.output)
+        verify_update(archive, snapshot, stage / "unpacked", args.tag)
+    finally:
+        if source_git_state() != before:
+            raise RuntimeError("构建期间源码仓库的引用、配置或工作区状态发生变化")
+    (args.output / "snapshot-path.txt").write_text(str(snapshot), encoding="utf-8")
+    (args.output / "release-notes.md").write_text(notes, encoding="utf-8")
+    print(f"已验证完整便携包及隔离升级 {archive}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

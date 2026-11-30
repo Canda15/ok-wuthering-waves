@@ -176,7 +176,8 @@ config = {
         'group:Echo Management': {'light': '#8C651A', 'dark': '#E8C27C'},
         'group:Multi-account': {'light': '#7650A5', 'dark': '#C2A3EA'},
     },
-    'config_folder': 'configs',
+    # 便携更新会替换程序目录，用户配置与工坊队伍共用安装器提供的稳定目录。
+    'config_folder': str(Path(os.environ.get('NONO_USER_DATA_ROOT', '.')) / 'configs'),
     'blur_area': blur_area,
     'gui_icon': 'icons/icon.png',
     'global_configs': [basic_config_option, key_config_option, char_config_option, monthly_card_config_option],
@@ -254,12 +255,12 @@ config = {
     },
     'links': {
         'default': {
-            'github': 'https://github.com/ok-oldking/ok-wuthering-waves',
+            'github': 'https://github.com/Canda15/ok-wuthering-waves',
             'discord': 'https://discord.gg/vVyCatEBgA',
             'faq': 'https://ok-script.com/ok-ww/'
         },
         'zh_CN': {
-            'github': 'https://github.com/ok-oldking/ok-wuthering-waves',
+            'github': 'https://github.com/Canda15/ok-wuthering-waves',
             'discord': 'https://discord.gg/vVyCatEBgA',
             'faq': 'https://ok-script.com/ok-ww',
         },
@@ -276,7 +277,7 @@ config = {
     </p>
 """,
     'screenshots_folder': "screenshots",
-    'gui_title': 'OK-WW',  # Optional
+    'gui_title': 'NoNo',
     'custom_tabs': [['src.gui.CharacterCodeTab', 'CharacterCodeTab']],
     'game_name': 'Wuthering Waves',
     # 'coco_feature_folder': get_path(__file__, 'assets/coco_feature'),  # required if using feature detection
@@ -311,12 +312,6 @@ config = {
         ["src.task.FastTravelTask", "FastTravelTask"],
         ["src.task.MouseResetTask", "MouseResetTask"],
     ], 'scene': ["src.scene.WWScene", "WWScene"],
-    'update_pyappify': {
-        'to_version': '1.2.3',
-        'zip_url': 'https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.5.30/ok-ww-win32.zip',
-        'sha256': '447207edbfb6944beb994347048e155df99775eb18c87dcae54dda125071c94a',
-    }
-
 }
 
 configure_inputs(config)

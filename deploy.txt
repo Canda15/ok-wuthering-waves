@@ -2,13 +2,13 @@ src
 ok
 config.py
 main.py
-ok-ww.exe
-readme
+selfhost/NoNo.exe
 README.md
 assets
 icons
 requirements.txt
 main_debug.py
+main_updater.py
 i18n
 pyappify
 pyappify.yml

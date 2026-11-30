@@ -1,1 +1,3 @@
 .github/workflows/*.lock.yml linguist-generated=true merge=ours
+# 统一差异中的空白上下文行必须以一个空格开头。
+launcher/*.patch text eol=lf whitespace=-blank-at-eol

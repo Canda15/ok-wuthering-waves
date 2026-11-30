@@ -44,6 +44,7 @@ tests/logs/
 i18n/en_US/
 logs/
 build/
+/selfhost/NoNo.exe
 site/
 develop-eggs/
 dist/

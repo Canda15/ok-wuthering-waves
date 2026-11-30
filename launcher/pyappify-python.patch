@@ -1,0 +1,32 @@
+diff --git a/pyappify/versions.py b/pyappify/versions.py
+--- a/pyappify/versions.py
++++ b/pyappify/versions.py
+@@ -1,5 +1,7 @@
+ """Version comparison and update-note helpers."""
+ import re
++
++from .nono_versioning import parse_version_tag as parse_nono_tag
+ 
+ # Version tags, parsed and ordered the same way as the launcher
+ # (src-tauri/src/git.rs, src/versions.ts) and pyappify-action (versions.js):
+@@ -37,6 +39,10 @@ _COMMIT_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
+ 
+ 
+ def _parse_version_tag(tag_name):
++    if tag_name and "-xmod" in tag_name:
++        if not parse_nono_tag(tag_name):
++            return None
++        tag_name = tag_name.split("-xmod", 1)[0]
+     match = _VERSION_TAG_RE.match(tag_name or "")
+     if not match:
+         return None
+@@ -57,7 +63,8 @@ def version_tag_key(tag_name):
+     rank = _WORD_RANK.get(word, _OTHER_RANK) if word else _RELEASE_RANK
+     # A missing prerelease number sorts before any number, like Rust's Option.
+     number_key = -1 if number is None else int(number)
+-    return tuple(parts) + (rank, number_key, word if rank == _OTHER_RANK else "")
++    branded = parse_nono_tag(tag_name) if "-xmod" in tag_name else None
++    return tuple(parts) + (rank, number_key, word if rank == _OTHER_RANK else "", branded.revision if branded else -1)
+ 
+ 
+ def version_without_prefix(tag_name):

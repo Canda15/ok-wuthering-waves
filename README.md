@@ -2,13 +2,13 @@
   <h1 align="center">
     <img src="icons/icon.png" width="200" alt="ok-ww logo"/>
     <br/>
-    ok-ww
+    NoNo
   </h1>
 
   <p>
-    一个基于图像识别的鸣潮自动化程序，支持后台运行，基于 <a href="https://ok-script.com">ok-script</a> 开发。
+    基于 OK-WW 和 <a href="https://ok-script.com">ok-script</a> 的鸣潮自动化程序，支持 NoNo 前台、后台测试、云游戏和 Windows 子会话。
     <br />
-    An image-recognition-based automation tool for Wuthering Waves, with background mode support, developed with <a href="https://ok-script.com">ok-script</a>.
+    从 <a href="https://github.com/Canda15/ok-wuthering-waves/releases">NoNo 发行页</a> 下载完整便携包，解压后运行 NoNo.exe。本机游戏请先手动打开。
   </p>
 
   <p><i>通过 Windows 接口模拟用户进行操作，无内存读取、无文件修改</i></p>
@@ -47,7 +47,7 @@
 <img width="1774" height="1182" alt="QQ_1762960844719" src="https://github.com/user-attachments/assets/c5eb0145-0d45-44f9-85b3-184de0ef20bf" />
 
 *   **高分辨率支持**: 流畅运行于 4K 及以下所有 16:9 分辨率（最低 1280x720）。部分功能兼容 21:9 等超宽屏。
-*   **后台模式**: 支持游戏窗口最小化或被遮挡时在后台运行，不影响您使用电脑。
+*   **本机输入**：前台模式在开始任务时切到游戏，切走时释放按键，返回后刷新画面。后台测试模式在开始或恢复任务时向游戏窗口发送一次激活通知，连接页也提供手动按钮。
 *   **智能识别**: 全角色自动识别，无需手动配置技能序列，一键启动。
 *   **自动静音**: 在后台运行时，可自动将游戏静音。
 
