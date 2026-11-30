@@ -2356,7 +2356,11 @@ msgstr "現在のチームを検出できませんでした。"
 msgid "Team Info"
 msgstr "チーム説明"
 
+msgid "Redeem Gift Codes"
+msgstr "コードを引き換える"
 
+msgid "Redemption Codes"
+msgstr "引き換えコード"
 
 msgid "Search by team, character, author or description..."
 msgstr "チーム、キャラクター、作者、説明を検索..."

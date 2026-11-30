@@ -328,13 +328,18 @@ class TestMultiAccountConfig(unittest.TestCase):
                 store.load()
             self.assertEqual(store.path.read_text(encoding='utf-8'), '{broken')
 
-    def test_registry_only_includes_visible_onetime_project_tasks(self):
+    def test_registry_only_includes_account_compatible_project_tasks(self):
+        from src.task.RedeemCodeTask import RedeemCodeTask
+
         one, trigger, external = ExampleTask(), ExampleTrigger(), SimpleNamespace()
         hidden = ExampleTask()
         hidden.visible = False
-        executor = executor_for([one, trigger, external, hidden])
+        redeem = RedeemCodeTask(daily_runner().executor, og.app)
+        executor = executor_for([one, trigger, external, hidden, redeem])
         self.assertEqual(collect_available_tasks(executor), [one])
         self.assertIs(resolve_task(executor, task_reference(one)), one)
+        with self.assertRaises(ValueError):
+            resolve_task(executor, task_reference(redeem))
         with self.assertRaises(ValueError):
             resolve_task(executor, task_reference(trigger))
         with self.assertRaisesRegex(ValueError, 'not registered'):

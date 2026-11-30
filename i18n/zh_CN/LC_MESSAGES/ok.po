@@ -2406,7 +2406,11 @@ msgstr "未检测到当前队伍。"
 msgid "Team Info"
 msgstr "队伍说明"
 
+msgid "Redeem Gift Codes"
+msgstr "自动兑换码"
 
+msgid "Redemption Codes"
+msgstr "兑换码"
 
 msgid "Search by team, character, author or description..."
 msgstr "搜索队伍、角色、作者或描述..."

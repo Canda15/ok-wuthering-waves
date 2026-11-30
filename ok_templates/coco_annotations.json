@@ -2381,6 +2381,24 @@
       "file_name": "echo_box.png",
       "width": 2560,
       "height": 1440
+    },
+    {
+      "id": 312,
+      "file_name": "redeem_settings_sound.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": 313,
+      "file_name": "redeem_settings_other.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": 314,
+      "file_name": "redeem_empty_dialog.png",
+      "width": 1920,
+      "height": 1080
     }
   ],
   "annotations": [
@@ -6808,6 +6826,45 @@
       ],
       "area": 23328.0,
       "iscrowd": 0
+    },
+    {
+      "id": 477,
+      "image_id": 312,
+      "category_id": 316,
+      "bbox": [
+        51.0,
+        842.0,
+        51.0,
+        48.0
+      ],
+      "area": 2448.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 478,
+      "image_id": 313,
+      "category_id": 317,
+      "bbox": [
+        49.0,
+        827.0,
+        103.0,
+        82.0
+      ],
+      "area": 8446.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 479,
+      "image_id": 314,
+      "category_id": 318,
+      "bbox": [
+        1398.0,
+        491.0,
+        34.0,
+        38.0
+      ],
+      "area": 1292.0,
+      "iscrowd": 0
     }
   ],
   "categories": [
@@ -8374,6 +8431,21 @@
     {
       "id": 315,
       "name": "echo_box_item_1_selected",
+      "supercategory": ""
+    },
+    {
+      "id": 316,
+      "name": "redeem_settings_wrench",
+      "supercategory": ""
+    },
+    {
+      "id": 317,
+      "name": "redeem_settings_wrench_active",
+      "supercategory": ""
+    },
+    {
+      "id": 318,
+      "name": "redeem_dialog_paste",
       "supercategory": ""
     }
   ]

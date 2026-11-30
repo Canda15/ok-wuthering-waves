@@ -2336,7 +2336,11 @@ msgstr "No se ha detectado el equipo actual."
 msgid "Team Info"
 msgstr "Info del equipo"
 
+msgid "Redeem Gift Codes"
+msgstr "Canjear códigos"
 
+msgid "Redemption Codes"
+msgstr "Códigos de canje"
 
 msgid "Search by team, character, author or description..."
 msgstr "Buscar por equipo, personaje, autor o descripción..."

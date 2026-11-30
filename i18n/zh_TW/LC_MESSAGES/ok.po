@@ -2483,7 +2483,11 @@ msgstr "未偵測到目前隊伍。"
 msgid "Team Info"
 msgstr "隊伍說明"
 
+msgid "Redeem Gift Codes"
+msgstr "自動兌換碼"
 
+msgid "Redemption Codes"
+msgstr "兌換碼"
 
 msgid "Search by team, character, author or description..."
 msgstr "搜尋隊伍、角色、作者或說明..."

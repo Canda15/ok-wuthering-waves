@@ -32,7 +32,8 @@ def task_reference(task):
 
 def collect_available_tasks(executor):
     return [task for task in executor.onetime_tasks
-            if type(task).__module__.startswith('src.task.') and task.visible]
+            if type(task).__module__.startswith('src.task.') and task.visible
+            and getattr(task, 'support_multi_account', True)]
 
 
 def resolve_task(executor, reference):
