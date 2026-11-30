@@ -1,0 +1,2302 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Report-Msgid-Bugs-To: you@example.com\n"
+"Last-Translator: you@example.com\n"
+"Language-Team: Traditional Chinese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Fleurdelys"
+msgstr "芙露德莉斯"
+
+msgid "no levitator tool in the tab wheel!"
+msgstr "需要在TAB鍵輪盤中新增控物"
+
+msgid "Check hotkey error! Please check if hotkey settings are correct!"
+msgstr "自動遊戲快捷鍵與軟體設定不一致！請檢查快捷鍵設定是否正確！"
+
+msgid "Can not switch to levitator please ensure you have equipped echos!"
+msgstr "無法切換工具欄至控物，請確保已裝備主聲骸，並將工具欄切換為控物！"
+
+msgid ""
+"(1-6) Important, Choose which level to farm, lower levels might not produce "
+"a echo"
+msgstr "(1-6) 重要，選擇您對應世界等級可產出聲骸的難度，由上到下為1-6"
+
+msgid "Boss1"
+msgstr "第1個Boss"
+
+msgid "Boss2"
+msgstr "第2個Boss"
+
+msgid "Boss3"
+msgstr "第3個Boss"
+
+msgid "Click Start in Game World"
+msgstr "在遊戲世界中點擊開始"
+
+msgid "Echo Key"
+msgstr "聲骸按鍵(預設q)"
+
+msgid "Chars"
+msgstr "當前角色"
+
+msgid "Entrance Direction"
+msgstr "入口方向"
+
+msgid "Farm Echo in Dungeon"
+msgstr "刷副本Boss聲骸"
+
+msgid "Farm World Boss(May need to drop waypoint on Boss)"
+msgstr "刷大世界4C Boss聲骸(有些Boss需要在其上方放置信標)"
+
+msgid "Game Hotkey"
+msgstr "遊戲快捷鍵"
+
+msgid "In Game Hotkey for Skills"
+msgstr "聲骸、共鳴技能、共鳴解放"
+
+msgid "Level"
+msgstr "等級"
+
+msgid "Liberation Key"
+msgstr "共鳴解放快捷鍵(預設r)"
+
+msgid "Auto Target"
+msgstr "自動選取敵人"
+
+msgid ""
+"Turn off to enable auto combat only when manually target enemy using middle "
+"click"
+msgstr "關閉時，僅在手動使用滑鼠中鍵選取敵人後才會自動戰鬥"
+
+msgid "Repeat Farm Count"
+msgstr "重複刷取次數"
+
+msgid "Resonance Key"
+msgstr "共鳴技能快捷鍵(預設e)"
+
+msgid "Auto Combat"
+msgstr "自動戰鬥"
+
+msgid "Backward"
+msgstr "後退"
+
+msgid "Bell-Borne Geochelone"
+msgstr "磐石鎮守"
+
+msgid "Crownless"
+msgstr "無冠者"
+
+msgid "Jue"
+msgstr "角"
+
+msgid "Hecate"
+msgstr "赫卡忒"
+
+msgid "Sentry Construct"
+msgstr "異構武裝"
+
+msgid "Dragon of Dirge"
+msgstr "悲悼古龍"
+
+msgid "Nightmare: Feilian Beringal"
+msgstr "夢魘：飛廉之猩"
+
+msgid "Nightmare: Impermanence Heron"
+msgstr "夢魘：無常凶鷺"
+
+msgid "Nightmare: Thundering Mephis"
+msgstr "夢魘：雲閃之鱗"
+
+msgid "Nightmare: Tempest Mephis"
+msgstr "夢魘：朔雷之鱗"
+
+msgid "Nightmare: Inferno Rider"
+msgstr "夢魘：燎照之騎"
+
+msgid "Nightmare: Crownless"
+msgstr "夢魘：無冠者"
+
+msgid "Nightmare: Mourning Aix"
+msgstr "夢魘：哀聲鷙"
+
+msgid "Nightmare: Lampylumen Myriad"
+msgstr "夢魘：輝螢軍勢"
+
+msgid "Enable auto combat in Abyss, Game World etc"
+msgstr "在大世界、深淵、無音區等場景啟用自動戰鬥"
+
+msgid "Feilian Beringal"
+msgstr "飛廉之猩"
+
+msgid "Forward"
+msgstr "前進"
+
+msgid "Impermanence Heron"
+msgstr "無常凶鷺"
+
+msgid "Inferno Rider"
+msgstr "燎照之騎"
+
+msgid "Lampylumen Myriad"
+msgstr "輝螢軍勢"
+
+msgid "Mech Abomination"
+msgstr "殘星門徒"
+
+msgid "Mourning Aix"
+msgstr "哀聲鷙"
+
+msgid "N/A"
+msgstr "不刷"
+
+msgid "Skip Dialog during Quests"
+msgstr "任務跳過對話"
+
+msgid "Tempest Mephis"
+msgstr "朔雷之鱗"
+
+msgid "Thundering Mephis"
+msgstr "雲閃之鱗"
+
+msgid "Combat Count"
+msgstr "戰鬥次數"
+
+msgid "Echo Count"
+msgstr "獲得聲骸個數"
+
+msgid "Log"
+msgstr "日誌"
+
+msgid "Auto Pick"
+msgstr "自動拾取"
+
+msgid "Auto Pick Flowers in Game World"
+msgstr "大世界自動拾取"
+
+msgid "Pick Echo Config"
+msgstr "拾取聲骸"
+
+msgid "Turn on if your CPU is Powerful for more accuracy"
+msgstr "若CPU效能強大請開啟此項，以提高拾取聲骸的準確度。若配置不足導致路過未拾取聲骸，請關閉。"
+
+msgid "Use OCR"
+msgstr "使用文字辨識(中英文客戶端適用)"
+
+msgid "Check Monthly Card"
+msgstr "是否檢查月卡"
+
+msgid "Check for monthly card to avoid interruption of tasks"
+msgstr "設定以避免小月卡彈窗中斷任務"
+
+msgid "Monthly Card Config"
+msgstr "小月卡設定"
+
+msgid "Monthly Card Time"
+msgstr "月卡時間"
+
+msgid ""
+"Your computer's local time when the monthly card will popup, hour in (1-24)"
+msgstr "月卡提示彈出的時間，本地電腦時間(1-24小時制)"
+
+msgid ""
+"must be in game world and in teams, please check you game resolution is 16:9"
+msgstr "必須在遊戲世界隊伍中，請點擊截圖測試，檢查遊戲解析度是否為16:9"
+
+msgid "Capture Frame Count"
+msgstr "截圖次數"
+
+msgid "Capture Frame Rate"
+msgstr "截圖FPS"
+
+msgid "Current Character"
+msgstr "目前角色"
+
+msgid "Diagnosis"
+msgstr "診斷問題"
+
+msgid "Diagnosis Problem, Performance Test, Run in Game World"
+msgstr "診斷問題、截圖效能測試，請在遊戲世界中啟動。若技能狀態與遊戲內不符，請查看常見問題。"
+
+msgid "Echo Available"
+msgstr "聲骸可用"
+
+msgid "Echo in CD"
+msgstr "聲骸冷卻中"
+
+msgid "Game Resolution"
+msgstr "遊戲解析度"
+
+msgid "Liberation Available"
+msgstr "共鳴解放可用"
+
+msgid "Liberation in CD"
+msgstr "共鳴解放冷卻中"
+
+msgid "Resonance Available"
+msgstr "共鳴技能可用"
+
+msgid "Resonance in CD"
+msgstr "共鳴技能冷卻中"
+
+msgid "False"
+msgstr "否"
+
+msgid "True"
+msgstr "是"
+
+msgid ""
+"Can't load game hotkey, please equip echos for all characters and use A-Z as"
+" hotkeys for skills, detected key:{}"
+msgstr "偵測技能快捷鍵失敗{}，請確認已裝備聲骸，並使用A-Z字母作為遊戲快捷鍵。若確認無誤仍舊報錯，請在設定中關閉快捷鍵偵測。"
+
+msgid "Tool Key"
+msgstr "探索工具快捷鍵"
+
+msgid "Echo per Hour"
+msgstr "每小時聲骸數量"
+
+msgid "Can't auto combat, Please equip echos!"
+msgstr "無法自動戰鬥，請裝備聲骸！"
+
+msgid "Turn on to avoid interruption by monthly card when executing tasks"
+msgstr "開啟以避免執行任務時被月卡中斷"
+
+msgid "Turn on to enable auto pick echo"
+msgstr "開啟以啟用自動拾取聲骸"
+
+msgid "can't find gray_book_boss, make sure f2 is the hotkey for book"
+msgstr "找不到Boss列表，請確認快捷鍵F2可以開啟指南"
+
+msgid "Echo Pickup Method"
+msgstr "搜尋聲骸方法"
+
+msgid "Run in Circle"
+msgstr "轉圈奔跑"
+
+msgid "Turn Around and Search"
+msgstr "四方向搜尋"
+
+msgid "Walk"
+msgstr "後退再前進"
+
+msgid "Yolo"
+msgstr "Yolo模型"
+
+msgid "Death Count"
+msgstr "死亡次數"
+
+msgid "Game Sound"
+msgstr "遊戲聲音"
+
+msgid "Mute Game while in Background"
+msgstr "遊戲在背景時靜音"
+
+msgid "Pick Up Black List"
+msgstr "拾取黑名單"
+
+msgid "Pick Up White List"
+msgstr "拾取白名單"
+
+msgid "Auto Combat in Illusive Realm"
+msgstr "需要搭配「哪裡亮了點哪裡」的角色"
+
+msgid "Auto Combat in Multiplayer Mode"
+msgstr "多人連線自動戰鬥"
+
+msgid "Enable auto combat in Multiplayer Mode"
+msgstr "啟用多人連線自動戰鬥，需要搭配「哪裡亮了點哪裡」的角色"
+
+msgid "Illusive Realm"
+msgstr "半自動肉鴿(深墜異想奇境)"
+
+msgid "Fallacy of No Return"
+msgstr "無歸的謬誤"
+
+msgid "Lorelei"
+msgstr "羅蕾萊"
+
+msgid "click f2 to open the book"
+msgstr "點擊F2開啟指南"
+
+msgid ""
+"Check configs to keep, click start in game world, must be in a 16:9 screen "
+"ratio"
+msgstr "必須為16:9解析度，未勾選的項目將被標記為棄置，請在遊戲世界中啟動"
+
+msgid "Boss"
+msgstr "Boss"
+
+msgid "Celestial Light"
+msgstr "浮星祛暗"
+
+msgid "Discard Echo"
+msgstr "棄置聲骸"
+
+msgid "Discarded"
+msgstr "已棄置"
+
+msgid "Freezing Frost"
+msgstr "凝夜白霜"
+
+msgid "Keep 1C ATK"
+msgstr "保留 1C 攻擊"
+
+msgid "Keep 1C DEF"
+msgstr "保留 1C 防禦"
+
+msgid "Keep 1C HP"
+msgstr "保留 1C 生命"
+
+msgid "Keep 3C ATK"
+msgstr "保留 3C 攻擊"
+
+msgid "Keep 3C Aero DMG"
+msgstr "保留 3C 氣動傷害"
+
+msgid "Keep 3C DEF"
+msgstr "保留 3C 防禦"
+
+msgid "Keep 3C Electro DMG"
+msgstr "保留 3C 導電傷害"
+
+msgid "Keep 3C Energy Regen"
+msgstr "保留 3C 共鳴效率"
+
+msgid "Keep 3C Fusion DMG"
+msgstr "保留 3C 熱熔傷害"
+
+msgid "Keep 3C Glacio DMG"
+msgstr "保留 3C 冷凝傷害"
+
+msgid "Keep 3C HP"
+msgstr "保留 3C 生命"
+
+msgid "Keep 3C Havoc DMG"
+msgstr "保留 3C 湮滅傷害"
+
+msgid "Keep 3C Spectro DMG"
+msgstr "保留 3C 衍射傷害"
+
+msgid "Keep 4C ATK"
+msgstr "保留 4C 攻擊"
+
+msgid "Keep 4C Crit"
+msgstr "保留 4C 暴擊率"
+
+msgid "Keep 4C Crit DMG"
+msgstr "保留 4C 暴擊傷害"
+
+msgid "Keep 4C DEF"
+msgstr "保留 4C 防禦"
+
+msgid "Keep 4C HP"
+msgstr "保留 4C 生命"
+
+msgid "Keep 4C Healing"
+msgstr "保留 4C 治療加成"
+
+msgid "Lingering Tunes"
+msgstr "不絕餘音"
+
+msgid "Molten Rift"
+msgstr "熔山裂谷"
+
+msgid "Moonlit Clouds"
+msgstr "輕雲出月"
+
+msgid "Rejuvenating Glow"
+msgstr "隱世回光"
+
+msgid "Sierra Gale"
+msgstr "嘯谷長風"
+
+msgid "Sun-sinking Eclipse"
+msgstr "沉日劫明"
+
+msgid "Void Thunder"
+msgstr "徹空冥雷"
+
+msgid "Frosty Resolve"
+msgstr "凌冽決斷之心"
+
+msgid "Eternal Radiance"
+msgstr "此間永駐之光"
+
+msgid "Midnight Veil"
+msgstr "幽夜隱匿之帷"
+
+msgid "Empyrean Anthem"
+msgstr "高天共奏之曲"
+
+msgid "Tidebreaking Courage"
+msgstr "無懼浪濤之勇"
+
+msgid "Prevent Wuthering Waves from moving the mouse"
+msgstr "防止鳴潮遊戲移動滑鼠"
+
+msgid "Turn on if you mouse jumps around"
+msgstr "若開啟鳴潮時滑鼠會跳動（遊戲問題，視窗在背景時可能移動滑鼠），請開啟此項"
+
+msgid "Auto Echo Data Merge"
+msgstr "自動合成聲骸"
+
+msgid "Data Merge Completed!"
+msgstr "自動合成聲骸完成！"
+
+msgid ""
+"Auto combat error: Make sure you're equipping echos and turn off effect that"
+" changes the game color, (Game Gammar/Nvidia AMD Game Filter), turn off "
+"Motion Blur in game video options"
+msgstr "自動戰鬥錯誤：請確認已裝備聲骸，關閉動態模糊，遊戲為預設亮度，並關閉夜間模式/顯示器進階色彩/顯示卡濾鏡等所有會改變遊戲顏色的設定。"
+
+msgid ""
+"Auto combat error: Make sure to turn off effect that changes the game color,"
+" (Game Gammar/Nvidia AMD Game Filter/HDR)"
+msgstr "自動戰鬥錯誤：請將遊戲設定為預設亮度，並關閉夜間模式/顯示器進階色彩/顯示卡濾鏡/HDR等所有會改變遊戲顏色的設定。"
+
+msgid "Auto Login"
+msgstr "自動登入遊戲"
+
+msgid "Auto Login After Game Starts"
+msgstr "遊戲啟動後自動登入"
+
+msgid "Auto Start Game"
+msgstr "自動啟動遊戲"
+
+msgid "Auto Start Game When App Starts"
+msgstr "應用程式啟動後自動啟動遊戲"
+
+msgid "Auto Login Success"
+msgstr "自動登入成功"
+
+msgid "Must choose at least 2 Boss to Farm"
+msgstr "必須至少選擇2個Boss"
+
+msgid "Can not auto combat because team can only have one healer at most"
+msgstr "無法自動戰鬥，隊伍中最多只能有一名治療角色"
+
+msgid "Daily Task"
+msgstr "每日一條龍"
+
+msgid "Dreamless"
+msgstr "無妄者"
+
+msgid ""
+"Farms the selected Tacet Suppression, until no stamina. Must be able to "
+"teleport (F2)."
+msgstr "刷指定的無音區，直到沒有體力，需要可傳送(F2)"
+
+msgid "Login, claim monthly card, farm echo, and claim daily reward"
+msgstr "啟動遊戲、登入、領取月卡、刷聲骸、領取每日任務獎勵、領取郵件"
+
+msgid "Which to Farm"
+msgstr "刷取目標"
+
+msgid "Tacet Suppression"
+msgstr "無音區"
+
+msgid "Task completed"
+msgstr "任務完成"
+
+msgid "Which Tacet Suppression to Farm"
+msgstr "刷第幾個無音區(F2列表)"
+
+msgid "back_up_stamina"
+msgstr "備用體力"
+
+msgid "current_stamina"
+msgstr "目前體力"
+
+msgid "used all stamina"
+msgstr "體力已用盡"
+
+msgid "The Tacet Suppression number in the F2 list."
+msgstr "F2列表中的第幾個無音區"
+
+msgid "Please start in game world and in team!"
+msgstr "請在遊戲世界並在隊伍中開始！"
+
+msgid "Can't complete daily task, may need to increase stamina manually!"
+msgstr "無法完成每日任務，可能需要手動使用體力藥劑！"
+
+msgid "Auto Enhance Echo"
+msgstr "自動強化聲骸"
+
+msgid "Auto Enhance and Tune Echo after you add EXP Material"
+msgstr "在新增經驗素材後自動強化及調諧聲骸"
+
+msgid "Auto Pick Echo After Combat"
+msgstr "戰鬥後自動拾取聲骸"
+
+msgid "Farm Map with Star Path"
+msgstr "標記尋路刷大世界地圖"
+
+msgid ""
+"Farm world map with a marked path of stars (diamond as the starting point), "
+"start in the map screen"
+msgstr "使用星形標記的路徑刷世界地圖（鑽石為起點），請在地圖畫面開始，工具使用鉤鎖。"
+
+msgid "Stars"
+msgstr "星星標記"
+
+msgid "Need be in the map screen and have a diamond as the starting point!"
+msgstr "需要在地圖畫面，並標記一個鑽石作為起點！"
+
+msgid "Need be in the map screen and have a path of at least 3 stars!"
+msgstr "需要在地圖畫面，並且至少標記3個星星作為路徑！"
+
+msgid "Click Start after Entering Dungeon or Teleporting to The Boss"
+msgstr "進入副本或傳送至Boss後點擊開始"
+
+msgid "Farm 4C Echo in Dungeon/World"
+msgstr "刷4C(大世界/副本)"
+
+msgid "Combat Wait Time"
+msgstr "戰鬥開始前等待時間(秒)"
+
+msgid "Simulation Challenge"
+msgstr "模擬領域"
+
+msgid ""
+"Farms the selected Simulation Challenge. Must be able to teleport (F2)."
+msgstr "刷指定的模擬領域，需要「前往-角鬥士的肖像」可傳送"
+
+msgid "Material Selection"
+msgstr "材料選擇"
+
+msgid "Resonator EXP / Weapon EXP / Shell Credit"
+msgstr "共鳴者經驗 / 武器經驗 / 貝幣"
+
+msgid "Resonator EXP"
+msgstr "共鳴者經驗"
+
+msgid "Weapon EXP"
+msgstr "武器經驗"
+
+msgid "Shell Credit"
+msgstr "貝幣"
+
+msgid "Forgery Challenge"
+msgstr "凝素領域"
+
+msgid "Farms the selected Forgery Challenge. Must be able to teleport (F2)."
+msgstr "刷指定的凝素領域，需要可傳送"
+
+msgid "Which Forgery Challenge to Farm"
+msgstr "刷第幾個凝素領域(F2列表)"
+
+msgid "The Forgery Challenge number in the F2 list."
+msgstr "F2列表中的第幾個凝素領域"
+
+msgid "not enough stamina"
+msgstr "體力不足"
+
+msgid ""
+"Click skill failed, check if the keybinding is correct in ok-ww settings!"
+msgstr "釋放技能失敗，請檢查ok-ww的按鍵設定是否正確！"
+
+msgid "Change Time to Night"
+msgstr "自動切換時間至夜晚"
+
+msgid "Yes if Farming Lorelei"
+msgstr "若要刷取羅萊蕾請選是"
+
+msgid "Must be able to teleport (F2)"
+msgstr "需要可傳送"
+
+msgid "Half-Auto Rougue"
+msgstr "半自動肉鴿(周常)"
+
+msgid "Enable half-auto combat in weekly rougue, language needs Chinese"
+msgstr "在周常門口或任務內開始，卡牆時會提示手動接管"
+
+msgid "Auto Pick Echo Treasure"
+msgstr "自動獲取聲骸獎勵"
+
+msgid "If set to False, treasure will be claimed if stamina is sufficient"
+msgstr "若選擇否，將在體力足夠時領取聲骸獎勵"
+
+msgid "Half-Auto Rougue Task Finish"
+msgstr "半自動肉鴿任務完成"
+
+msgid "Not in realm and cant find the entrance"
+msgstr "需要在周常門口或任務內開始"
+
+msgid "Need mankind help"
+msgstr "自動肉鴿失敗，需要手動操作至下一節點！"
+
+msgid "current task"
+msgstr "目前任務"
+
+msgid "in main"
+msgstr ""
+
+msgid "wait main"
+msgstr ""
+
+msgid "Stop When Treasure Found"
+msgstr "出現聲骸獎勵時停止執行"
+
+msgid "Don't restart in Realm"
+msgstr "副本Boss不點擊重開"
+
+msgid "Yes if Farming Nightmare: Hecate"
+msgstr "刷夢魘·赫卡忒請選是"
+
+msgid "Auto Farm all Nightmare Nest"
+msgstr "自動刷所有夢魘巢穴"
+
+msgid "Other"
+msgstr "其它"
+
+msgid "Fenrico"
+msgstr "芬萊克"
+
+msgid "Nameless Explorer"
+msgstr "無銘探索者"
+
+msgid "Lady of the Sea"
+msgstr "海之女"
+
+msgid "Lioness of Glory"
+msgstr "榮耀獅像"
+
+msgid "Nightmare Nest Task"
+msgstr "夢魘巢穴"
+
+msgid "Select boss profile (includes Combat Wait Time)"
+msgstr "選擇Boss配置 (已包含戰鬥開始前等待時間)"
+
+msgid "Wait time before each combat (seconds), overrides Boss profile if set"
+msgstr "若設定大於0則覆蓋Boss配置"
+
+msgid "Nightmare: Hecate"
+msgstr "夢魘·赫卡忒"
+
+msgid "Hyvatia"
+msgstr "海維夏"
+
+msgid "Character Config"
+msgstr "角色設定"
+
+msgid "Iuno C6"
+msgstr "尤諾6鏈"
+
+msgid "Verina C2"
+msgstr "維里奈2鏈"
+
+msgid "Chisa DPS"
+msgstr "千咲主C"
+
+msgid "Suoming DPS"
+msgstr "鎖冥主C"
+
+msgid "Use Liberation"
+msgstr "使用共鳴解放"
+
+msgid "Do not use Liberation to Save Time"
+msgstr "高練度情況下, 不使用共鳴解放以節約時間"
+
+msgid "Do not use Liberation in Open World to Save Time"
+msgstr "在大世界中, 不使用共鳴解放以節約時間"
+
+msgid "Auto Click Fast Travel in Map"
+msgstr "地圖中自動點擊快速旅行"
+
+msgid "Target enemy failed, please disable Nvidia/AMD Filter or Sharpening!"
+msgstr "選擇目標失敗!請關閉顯示卡濾鏡和銳化!"
+
+msgid "Check Levitator"
+msgstr "檢查探索工具是否為控物"
+
+msgid "Fast Travel"
+msgstr "快速旅行"
+
+msgid "Toggle the levitator and verify if the character is floating"
+msgstr "在秘境中自動戰鬥時切換控物以判斷角色是否處於空中"
+
+msgid "Daily"
+msgstr "周常日常"
+
+msgid "Dungeon"
+msgstr "副本任務"
+
+msgid "Farm"
+msgstr "4C任務"
+
+msgid "Jump Key"
+msgstr "跳躍鍵"
+
+msgid "Dodge Key"
+msgstr "閃避鍵"
+
+msgid "Wheel Key"
+msgstr "輪盤鍵"
+
+msgid "Farm Nightmare Nest for Daily Echo"
+msgstr "使用夢魘巢穴獲取日常聲骸"
+
+msgid "Farm 1 Echo from Nightmare Nest to complete Daily Task when needed."
+msgstr "必要時，前往夢魘巢穴取得聲骸完成日常"
+
+msgid "Continue Farm After Daily"
+msgstr "完成日常後繼續刷取體力"
+
+msgid ""
+"After completing daily activity, continue farming stamina until depleted."
+msgstr "在完成日常任務活躍度之後仍然刷取體力直到體力耗盡"
+
+msgid "F10"
+msgstr ""
+
+msgid "F11"
+msgstr ""
+
+msgid "F12"
+msgstr ""
+
+msgid "F9"
+msgstr ""
+
+msgid "Nightmare Purification"
+msgstr "夢魘拔除"
+
+msgid "Tacet Discord Nest"
+msgstr "殘像聚落"
+
+msgid "Switch to Healer before and after Combat"
+msgstr "戰鬥前後切換到治療角色"
+
+msgid "Better Chance to Keep Character Alive"
+msgstr "提高角色生存率"
+
+msgid "Pause after Success"
+msgstr "符合條件後暫停"
+
+msgid "When a success occurs, send notification and pause task"
+msgstr "當強化出符合條件的聲骸並鎖定後，發送通知並暫停任務"
+
+msgid "Multi Account Daily Task"
+msgstr "多帳號一條龍"
+
+msgid "Automatically switch accounts and run Daily Task for each account"
+msgstr "自動切換多帳號，並為每個帳號執行每日一條龍任務"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "All Accounts"
+msgstr "全部帳號"
+
+msgid "Switching back to login screen"
+msgstr "正在返回登入畫面"
+
+msgid "Back at login screen"
+msgstr "已返回登入畫面"
+
+msgid "Current account: {account}"
+msgstr "目前帳號：{account}"
+
+msgid "Click next account: {account}"
+msgstr "點擊下一個帳號：{account}"
+
+msgid "Selected account: {selected}, displayed account: {displayed}"
+msgstr "已選擇帳號：{selected}，目前顯示帳號：{displayed}"
+
+msgid "Confirmed selected account: {account}"
+msgstr "已確認選中帳號：{account}"
+
+msgid "Account display does not match, retrying ({attempt}/{max_retries})"
+msgstr "帳號顯示不一致，正在重試（{attempt}/{max_retries}）"
+
+msgid ""
+"Account selection failed after {max_retries} retries; {account} is still not"
+" displayed. Continuing login attempt"
+msgstr "帳號選擇失敗，已重試 {max_retries} 次仍未顯示 {account}，繼續嘗試登入"
+
+msgid "Failed to switch account"
+msgstr "切換帳號失敗"
+
+msgid "Login successful"
+msgstr "登入成功"
+
+msgid "Teleport to Boss"
+msgstr "傳送至Boss"
+
+msgid "Boss Level"
+msgstr "Boss等級"
+
+msgid "Teleport to Boss in F2 Menu"
+msgstr "在F2選單中傳送至Boss"
+
+msgid "Choose the Lowest that Drop a Echo"
+msgstr "選擇會掉落聲骸的最低等級"
+
+msgid "No"
+msgstr "否"
+
+msgid "Weekly Challenge"
+msgstr "週常挑戰"
+
+msgid "Boss Challenge"
+msgstr "Boss挑戰"
+
+msgid "Which Weekly Boss to Teleport"
+msgstr "傳送到第幾個週常Boss"
+
+msgid "Which Boss Challenge to Teleport"
+msgstr "傳送到第幾個Boss挑戰"
+
+msgid "From Top to Bottom, Starting with 1"
+msgstr "從上到下，從1開始"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Success"
+msgstr "成功"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Reset"
+msgstr "重設"
+
+msgid "Rover: Spectro"
+msgstr "漂泊者·衍射"
+
+msgid "Rover: Electro"
+msgstr "漂泊者·導電"
+
+msgid "Rover: Havoc"
+msgstr "漂泊者·湮滅"
+
+msgid "Rover: Aero"
+msgstr "漂泊者·氣動"
+
+msgid "Verina"
+msgstr "維里奈"
+
+msgid "Encore"
+msgstr "安可"
+
+msgid "Calcharo"
+msgstr "卡卡羅"
+
+msgid "Jianxin"
+msgstr "鑒心"
+
+msgid "Lingyang"
+msgstr "凌陽"
+
+msgid "Yangyang"
+msgstr "秧秧"
+
+msgid "Chixia"
+msgstr "熾霞"
+
+msgid "Baizhi"
+msgstr "白芷"
+
+msgid "Sanhua"
+msgstr "散華"
+
+msgid "Danjin"
+msgstr "丹瑾"
+
+msgid "Mortefi"
+msgstr "莫特斐"
+
+msgid "Taoqi"
+msgstr "桃祈"
+
+msgid "Yuanwu"
+msgstr "淵武"
+
+msgid "Aalto"
+msgstr "秋水"
+
+msgid "Jiyan"
+msgstr "忌炎"
+
+msgid "Yinlin"
+msgstr "吟霖"
+
+msgid "Jinhsi"
+msgstr "今汐"
+
+msgid "Changli"
+msgstr "長離"
+
+msgid "Zhezhi"
+msgstr "折枝"
+
+msgid "Xiangli Yao"
+msgstr "相里要"
+
+msgid "Shorekeeper"
+msgstr "守岸人"
+
+msgid "Youhu"
+msgstr "釉瑚"
+
+msgid "Camellya"
+msgstr "椿"
+
+msgid "Lumi"
+msgstr "燈燈"
+
+msgid "Carlotta"
+msgstr "珂萊塔"
+
+msgid "Roccia"
+msgstr "洛可可"
+
+msgid "Phoebe"
+msgstr "菲比"
+
+msgid "Brant"
+msgstr "布蘭特"
+
+msgid "Cantarella"
+msgstr "坎特蕾拉"
+
+msgid "Zani"
+msgstr "贊妮"
+
+msgid "Ciaccona"
+msgstr "夏空"
+
+msgid "Cartethyia"
+msgstr "卡提希婭"
+
+msgid "Lupa"
+msgstr "露帕"
+
+msgid "Phrolova"
+msgstr "弗洛洛"
+
+msgid "Augusta"
+msgstr "奧古斯塔"
+
+msgid "Iuno"
+msgstr "尤諾"
+
+msgid "Galbrena"
+msgstr "嘉貝莉娜"
+
+msgid "Qiuyuan"
+msgstr "仇遠"
+
+msgid "Chisa"
+msgstr "千咲"
+
+msgid "Buling"
+msgstr "卜靈"
+
+msgid "Lynae"
+msgstr "琳奈"
+
+msgid "Mornye"
+msgstr "莫寧"
+
+msgid "Aemeath"
+msgstr "愛彌斯"
+
+msgid "Luuk Herssen"
+msgstr "陸·赫斯"
+
+msgid "Sigrika"
+msgstr "西格莉卡"
+
+msgid "Hiyuki"
+msgstr "緋雪"
+
+msgid "Denia"
+msgstr "達妮婭"
+
+msgid "Lucy"
+msgstr "露西"
+
+msgid "Rebecca"
+msgstr "蕾貝卡"
+
+msgid "Lucilla"
+msgstr "洛瑟菈"
+
+msgid "Suisui"
+msgstr "穗穗"
+
+msgid "自动周常乐园"
+msgstr "自動週常樂園"
+
+msgid "Detect and click garden actions until the task is stopped."
+msgstr "自動偵測並點擊樂園操作，直到任務停止。"
+
+msgid "Check Weekly Garden"
+msgstr "檢查每週樂園"
+
+msgid ""
+"After claiming daily rewards, check weekly Garden progress and run Garden "
+"Task if 6000 points has not been reached."
+msgstr "領取每日獎勵後檢查每週樂園進度；若尚未達到 6000 點，則執行樂園任務。"
+
+msgid "Guidebook Key"
+msgstr "索拉指南"
+
+msgid "吸收"
+msgstr "吸收"
+
+msgid "开始合成"
+msgstr "開始合成"
+
+msgid "领取奖励"
+msgstr "領取獎勵"
+
+msgid "合成台"
+msgstr "合成臺"
+
+msgid "批量修改声骸主属性(仅支持简中游戏语言)"
+msgstr "批次修改聲骸主屬性(僅支援簡中游戲語言)"
+
+msgid "点击B进入背包, 在过滤器中选择需要修改主属性的声骸, 并按照等级从0排序后开始."
+msgstr "點擊B進入背包, 在過濾器中選擇需要修改主屬性的聲骸, 並按照等級從0排序後開始."
+
+msgid "目标属性"
+msgstr "目標屬性"
+
+msgid "攻击"
+msgstr "攻擊"
+
+msgid "批量强化声骸(游戏与okww语言必须为简体/繁体中文)"
+msgstr "批次強化聲骸(遊戲與okww語言必須為簡體/繁體中文)"
+
+msgid "点击B进入背包, 在过滤器中选择需要强化的声骸, 并按照等级从0排序后开始."
+msgstr "點擊B進入背包, 在過濾器中選擇需要強化的聲骸, 並按照等級從0排序後開始."
+
+msgid "必须有双爆"
+msgstr "必須有雙爆"
+
+msgid "双爆出现之前必须全有效词条"
+msgstr "雙爆出現之前必須全有效詞條"
+
+msgid "双爆总计>="
+msgstr "雙爆總計>="
+
+msgid "首条双爆>="
+msgstr "首條雙爆>="
+
+msgid "有效词条>="
+msgstr "有效詞條>="
+
+msgid "第一条必须为有效词条"
+msgstr "第一條必須為有效詞條"
+
+msgid "有效词条"
+msgstr "有效詞條"
+
+msgid "暴击"
+msgstr "暴擊"
+
+msgid "暴击伤害"
+msgstr "暴擊傷害"
+
+msgid "攻击百分比"
+msgstr "攻擊百分比"
+
+msgid "如果开启，声骸最终必须同时拥有暴击和暴击伤害。如果剩余孔位不足以凑齐双爆，则丢弃"
+msgstr "如果開啟，聲骸最終必須同時擁有暴擊和暴擊傷害。如果剩餘孔位不足以湊齊雙爆，則丟棄"
+
+msgid "开启后，在暴击或暴击伤害词条出现之前，前面的所有词条必须都在有效词条列表中"
+msgstr "開啟後，在暴擊或暴擊傷害詞條出現之前，前面的所有詞條必須都在有效詞條列表中"
+
+msgid "当声骸同时存在暴击和爆伤时，需要满足 暴击 + (爆伤/2) >= 此数值"
+msgstr "當聲骸同時存在暴擊和爆傷時，需要滿足 暴擊 + (爆傷/2) >= 此數值"
+
+msgid "仅检查第一条出现的暴击或暴击伤害是否满足条件, 爆伤/2"
+msgstr "僅檢查第一條出現的暴擊或暴擊傷害是否滿足條件, 爆傷/2"
+
+msgid "声骸满级时需达到的有效词条数量，若剩余孔位无法凑齐该数量，则停止强化并丢弃"
+msgstr "聲骸滿級時需達到的有效詞條數量，若剩餘孔位無法湊齊該數量，則停止強化並丟棄"
+
+msgid "如果开启，第一个副词条必须在有效词条列表中且符合数值要求，否则直接丢弃"
+msgstr "如果開啟，第一個副詞條必須在有效詞條列表中且符合數值要求，否則直接丟棄"
+
+msgid "定义哪些属性被视为有效"
+msgstr "定義哪些屬性被視為有效"
+
+msgid "游戏与okww语言必须为简体/繁体中文,必须16:9分辨率,使用1600x900以上分辨率, 勾选需要的, 没勾的都会自动合成"
+msgstr "遊戲與okww語言必須為簡體/繁體中文,必須16:9解析度,使用1600x900以上解析度, 勾選需要的, 沒勾的都會自動合成"
+
+msgid "数据坞五合一"
+msgstr "資料塢五合一"
+
+msgid "Rover"
+msgstr "漂泊者"
+
+msgid "Yangyang: Xuanling"
+msgstr "秧秧·玄翎"
+
+msgid "Merge Discarded Echoes"
+msgstr "融合已棄置聲骸"
+
+msgid ""
+"Must have 1000 discarded Echo to Run, Merge discarded Echoes in full "
+"batches of 100."
+msgstr "執行前必須有1000個已棄置聲骸，每批融合100個。"
+
+msgid "Bag Key"
+msgstr "背包按鍵"
+
+msgid "In-game hotkey used to open the Bag."
+msgstr "用於開啟背包的遊戲內快捷鍵。"
+
+msgid "Echo"
+msgstr "聲骸"
+
+msgid "Check Discarded Echo"
+msgstr "檢查已棄置聲骸"
+
+msgid "After daily tasks, check for 1000 discarded Echoes and merge them."
+msgstr "完成每日任務後，檢查是否有1000個已棄置聲骸並進行融合。"
+
+msgid "Teleport and Farm 4C Echo"
+msgstr "傳送並刷取4C聲骸"
+
+msgid "Merge Echo If discarded > 1000"
+msgstr "已棄置聲骸超過1000時融合"
+
+msgid "Additional Tasks to Run After Daily Task"
+msgstr "每日任務後執行的附加任務"
+
+msgid "Nightmare Nest runs after stamina farming. If Tacet Suppression yielded rewards, daily rewards are claimed before Nightmare Nest."
+msgstr "夢魘巢穴會在消耗波片後執行。如果已領取無音區獎勵，會先領取每日獎勵，再刷夢魘巢穴。"
+
+msgid "Teleport and Farm 4C Echo requires \"Teleport to Boss\" to be enabled in Farm Echo Task."
+msgstr "選擇「傳送並刷取4C聲骸」時，必須在刷取聲骸任務中啟用「傳送至首領」。"
+
+msgid "Auto Farm all Nightmare Nest requires at least one \"Which to Farm\" option."
+msgstr "選擇「自動刷取所有夢魘巢穴」時，「刷取目標」必須至少選擇一項。"
+
+msgid "Daily Task Completed"
+msgstr "每日任務已完成"
+
+msgid "Daily task completed, start teleport to farm 4C echo"
+msgstr "每日任務已完成，開始傳送並刷取4C聲骸"
+
+msgid "can't find dialog right button"
+msgstr "找不到對話框右側按鈕"
+
+msgid "can't find dialog left button"
+msgstr "找不到對話框左側按鈕"
+
+msgid "⚔️ Auto Combat"
+msgstr "⚔️ 自動戰鬥"
+
+msgid "🔑 Auto Login"
+msgstr "🔑 自動登入"
+
+msgid "🌸 Auto Pick"
+msgstr "🌸 自動拾取"
+
+msgid "🎛️ 批量修改声骸主属性(仅支持简中游戏语言)"
+msgstr "🎛️ 批次修改聲骸主屬性（僅支援簡中遊戲語言）"
+
+msgid "📅 Daily Task"
+msgstr "📅 每日任務"
+
+msgid "🩺 Diagnosis"
+msgstr "🩺 診斷"
+
+msgid "⬆️ 批量强化声骸(游戏与okww语言必须为简体/繁体中文)"
+msgstr "⬆️ 批次強化聲骸（遊戲與okww語言必須為簡體/繁體中文）"
+
+msgid "🌀 Farm 4C Echo in Dungeon/World"
+msgstr "🌀 副本/大世界刷4C聲骸"
+
+msgid "🗺️ Farm Map with Star Path"
+msgstr "🗺️ 按星標路徑刷大地圖"
+
+msgid "✈️ Fast Travel"
+msgstr "✈️ 快速旅行"
+
+msgid "♻️ 数据坞五合一"
+msgstr "♻️ 資料塢五合一"
+
+msgid "⚒️ Forgery Challenge"
+msgstr "⚒️ 凝素領域挑戰"
+
+msgid "🎡 自动周常乐园"
+msgstr "🎡 自動週常樂園"
+
+msgid "♻️ Merge Discarded Echoes"
+msgstr "♻️ 合成棄置聲骸"
+
+msgid "🖱️ Prevent Wuthering Waves from moving the mouse"
+msgstr "🖱️ 防止鳴潮移動滑鼠"
+
+msgid "👥 Multi Account Daily Task"
+msgstr "👥 多帳號每日任務"
+
+msgid "🌙 Nightmare Nest Task"
+msgstr "🌙 噩夢巢穴任務"
+
+msgid "🧪 Simulation Challenge"
+msgstr "🧪 模擬領域挑戰"
+
+msgid "⏭️ Skip Dialog during Quests"
+msgstr "⏭️ 任務中跳過對話"
+
+msgid "🌊 Tacet Suppression"
+msgstr "🌊 無音區"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Description"
+msgstr "說明"
+
+msgid "Export"
+msgstr "匯出"
+
+msgid "No shared code is available for this team."
+msgstr "此隊伍目前沒有共享程式碼。"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "JingRan"
+msgstr "景燃"
+
+msgid "Multi Account Config Task"
+msgstr "多帳號設定執行"
+
+msgid "Log in to accounts in card order and run tasks with independent configurations"
+msgstr "依卡片順序登入帳號，並使用各帳號的獨立設定執行任務"
+
+msgid "Hsin"
+msgstr "心"
+
+msgid "Special Nightmare"
+msgstr "特異夢魘"
+
+msgid "Which Special Nightmare to Teleport"
+msgstr "傳送到第幾個特異夢魘"
+
+
+msgid "Failed to read game assets quality config. Starting with HD assets."
+msgstr "讀取遊戲資源畫質設定失敗，將使用高畫質（HD）資源啟動。"
+
+msgid "Roccia C6"
+msgstr "洛可可6鏈（主輸出）"
+
+#, python-brace-format
+msgid "could not find char {index} {info} {highest_confidence}"
+msgstr "無法識別角色 {index} {info} {highest_confidence}"
+
+msgid "can not open wheel"
+msgstr "無法開啟工具輪盤"
+
+msgid "on_combat_check failed"
+msgstr "戰鬥狀態檢查失敗"
+
+#, python-brace-format
+msgid "enter combat {has_lavitator}"
+msgstr "進入戰鬥，控物狀態：{has_lavitator}"
+
+msgid "Characters dead"
+msgstr "角色已陣亡"
+
+msgid "click m to open the map"
+msgstr "按 M 開啟地圖"
+
+msgid "Abyss start prompt disappeared, force enter combat"
+msgstr "深淵開始提示已消失，強制進入戰鬥"
+
+msgid "Can not find a teleport to heal"
+msgstr "找不到用於治療的傳送點"
+
+msgid "Can not find the travel button"
+msgstr "找不到快速旅行按鈕"
+
+msgid "raise_not_in_combat char dead"
+msgstr "角色陣亡，已離開戰鬥"
+
+msgid "wait condition failed while walking"
+msgstr "行走時等待條件失敗"
+
+#, python-brace-format
+msgid "set_key {key} to {name}"
+msgstr "將按鍵 {key} 識別為 {name}"
+
+msgid "Could not reach the Abyss challenge start"
+msgstr "無法到達深淵挑戰起點"
+
+msgid "Could not load the Abyss team"
+msgstr "無法載入深淵隊伍"
+
+#, python-brace-format
+msgid "loaded chars success {c} {confidence}"
+msgstr "角色載入成功：{c}，置信度：{confidence}"
+
+msgid "start walk_to_treasure"
+msgstr "開始走向獎勵"
+
+#, python-brace-format
+msgid "angle: {my_angle}, to_turn: {to_turn}"
+msgstr "當前角度：{my_angle}，需轉動：{to_turn}"
+
+#, python-brace-format
+msgid "open_boss_book {name}"
+msgstr "開啟殘象探尋：{name}"
+
+#, python-brace-format
+msgid "click {book_key} to open the book"
+msgstr "按 {book_key} 開啟終端"
+
+msgid "zoom map to max"
+msgstr "將地圖縮放至最大"
+
+#, python-brace-format
+msgid "Can not find {feature} on minimap"
+msgstr "小地圖上找不到 {feature}"
+
+#, python-brace-format
+msgid "changed direction {angle} {current_direction} -> {new_direction}"
+msgstr "轉向 {angle}：{current_direction} -> {new_direction}"
+
+msgid "monthly_card found click"
+msgstr "檢測到月卡獎勵，點選領取"
+
+#, python-brace-format
+msgid "send {book_key} key to open"
+msgstr "按 {book_key} 開啟"
+
+msgid "send f2 key mouse key to open the book"
+msgstr "按 F2 並點選滑鼠以開啟終端"
+
+msgid "can't find boss_proceed"
+msgstr "找不到前往挑戰按鈕"
+
+msgid "find_function not found, change to opposite direction"
+msgstr "未找到互動提示，改為反方向移動"
+
+msgid "cant find the f to enter"
+msgstr "找不到進入的 F 互動提示"
+
+msgid "can not walk to treasure!"
+msgstr "無法走到獎勵處！"
+
+#, python-brace-format
+msgid "yolo found echo {echos}"
+msgstr "YOLO 檢測到聲骸：{echos}"
+
+msgid "Close the notice!"
+msgstr "關閉公告!"
+
+msgid "Game update completed; the game will restart"
+msgstr "遊戲更新成功, 遊戲即將重啟"
+
+#, python-brace-format
+msgid "start_device end {result}"
+msgstr "裝置啟動結束：{result}"
+
+msgid "must be in game world and in teams"
+msgstr "必須處於遊戲大世界中且已編隊"
+
+msgid "not on the wall, stop running"
+msgstr "已離開牆面，停止奔跑"
+
+msgid "on the wall, start running"
+msgstr "已在牆面上，開始奔跑"
+
+msgid "Click the Agree button!"
+msgstr "點選同意按鈕!"
+
+#, python-brace-format
+msgid "Click Start Game! {start}"
+msgstr "點選開始遊戲! {start}"
+
+#, python-brace-format
+msgid "wait_login {switch_login} {boxes}"
+msgstr "等待登入：{switch_login} {boxes}"
+
+msgid "can't find boss_proceed after scroll"
+msgstr "滾動後仍找不到前往挑戰按鈕"
+
+msgid "Click the Login button!"
+msgstr "點選登入按鈕!"
+
+#, python-brace-format
+msgid "unknown_lang {name}"
+msgstr "不支援的語言：{name}"
+
+msgid "Start after filtering Echoes on the bag's Echo screen!"
+msgstr "必須在揹包聲骸介面過濾後開始!"
+
+#, python-brace-format
+msgid ""
+"No more Echoes to modify. Finished! Enhanced: {total}, matching: {matching}"
+msgstr "無可修改聲骸, 任務結束! 強化{total}個, 符合條件{matching}個"
+
+msgid "Cannot find the current main stat!"
+msgstr "找不到當前主屬性!"
+
+msgid "The target stat matches the current stat. Change the Echo filter!"
+msgstr "目標屬性和當前屬性相同, 請修改聲骸過濾條件!"
+
+#, python-brace-format
+msgid "Cannot open screenshot folder: {e}"
+msgstr "無法開啟截圖資料夾: {e}"
+
+msgid "check weekly garden"
+msgstr "檢查每週樂園任務"
+
+msgid "check discarded echo"
+msgstr "檢查已棄置聲骸"
+
+msgid "battle pass"
+msgstr "領取先約電臺獎勵"
+
+msgid "open_daily"
+msgstr "開啟每日任務"
+
+msgid "claim daily reward via  coordinate"
+msgstr "透過座標領取每日獎勵"
+
+msgid "weekly garden not completed, run GardenTask"
+msgstr "每週樂園任務未完成，開始執行"
+
+msgid "can not battle pass, maybe ended"
+msgstr "無法領取先約電臺獎勵，可能已結束"
+
+msgid "no_boss_proceed, click claim"
+msgstr "沒有前往按鈕，點選領取"
+
+msgid "weekly garden already completed"
+msgstr "每週樂園任務已完成"
+
+msgid "GardenTask Failed"
+msgstr "樂園任務失敗"
+
+msgid "MergeEchoTask Failed"
+msgstr "聲骸合成任務失敗"
+
+msgid "NightmareNestTask Failed"
+msgstr "夢魘巢穴任務失敗"
+
+msgid "farm_domain: death recovered, re-enter from F2 book"
+msgstr "副本刷取：復活成功，從 F2 終端重新進入"
+
+msgid "\"self.stamina_once\" must be override"
+msgstr "必須重寫 self.stamina_once"
+
+#, python-brace-format
+msgid ""
+"farm_domain: exceeded recovery retries ({max_recovery_retries}), stop "
+"farming"
+msgstr "副本刷取：超過恢復重試上限（{max_recovery_retries}），停止刷取"
+
+msgid "farm_in_domain: death recovered, exiting domain"
+msgstr "副本內刷取：復活成功，正在退出副本"
+
+msgid "Does not meet the requirements; discarding"
+msgstr "不符合條件 丟棄"
+
+msgid "Succeeded and locked"
+msgstr "成功並上鎖"
+
+msgid "The first substat must be valid; discarding"
+msgstr "第一條必須為有效詞條, 丟棄"
+
+msgid "Not enough remaining slots for the required valid substats; discarding"
+msgstr "剩餘孔位不足以達到設定的有效詞條數量, 丟棄"
+
+msgid "Failed to discard!"
+msgstr "棄置失敗!"
+
+msgid "Failed to lock!"
+msgstr "上鎖失敗!"
+
+msgid "Matching Echo found; task paused"
+msgstr "符合條件的聲骸，已暫停任務"
+
+#, python-brace-format
+msgid ""
+"No more Echoes to enhance. Finished! Enhanced: {total}, matching: {matching}"
+msgstr "無可強化聲骸, 任務結束! 強化{total}個, 符合條件{matching}個"
+
+#, python-brace-format
+msgid "ocr values: {texts}"
+msgstr "OCR 識別結果：{texts}"
+
+#, python-brace-format
+msgid ""
+"Cannot obtain both CRIT stats ({missing_crit} missing, {remaining_slots} "
+"slots left); discarding"
+msgstr "無法湊齊雙爆 (缺{missing_crit}種, 剩{remaining_slots}孔), 丟棄"
+
+#, python-brace-format
+msgid "Combined CRIT score {total_score:.1f} < {minimum}; discarding"
+msgstr "雙爆總計 {total_score:.1f} < {minimum}，丟棄"
+
+msgid "Cannot determine the Echo's discard state!"
+msgstr "無法找到聲骸棄置狀態!"
+
+msgid "Discarded successfully!"
+msgstr "成功棄置!"
+
+msgid "Cannot determine the Echo's lock state!"
+msgstr "無法找到聲骸上鎖狀態!"
+
+msgid "Locked successfully!"
+msgstr "成功上鎖!"
+
+msgid "Enable staged material insertion in enhancement settings!"
+msgstr "強化設定需要開啟階段放入!"
+
+msgid "Enable simultaneous tuning in enhancement settings!"
+msgstr "強化設定需要開啟同步調諧!"
+
+msgid "Cannot find Enhance and Tune!"
+msgstr "找不到 強化並調諧!"
+
+#, python-brace-format
+msgid "Invalid substat {p} before both CRIT stats; discarding"
+msgstr "雙爆出現前存在無效詞條 {p}, 丟棄"
+
+#, python-brace-format
+msgid "First CRIT Rate {v} < {minimum}; discarding"
+msgstr "首條暴擊 {v} < {minimum}，丟棄"
+
+#, python-brace-format
+msgid "First CRIT DMG {v} < {minimum}; discarding"
+msgstr "首條爆傷 {v} < {minimum}，丟棄"
+
+#, python-brace-format
+msgid "in_realm: {_in_realm}"
+msgstr "處於副本中：{_in_realm}"
+
+#, python-brace-format
+msgid "teleport_to_boss prepared as {walk_result}"
+msgstr "首領傳送準備結果：{walk_result}"
+
+msgid "walk after boss teleport until combat or F"
+msgstr "傳送到首領後繼續行走，直到進入戰鬥或出現 F 提示"
+
+msgid "Teleport to boss failed"
+msgstr "傳送到首領失敗"
+
+msgid "Teleport to boss failed: can not walk to combat or F"
+msgstr "傳送到首領失敗：無法走入戰鬥或找到 F 提示"
+
+msgid "_has_treasure = True"
+msgstr "檢測到可領取獎勵"
+
+#, python-brace-format
+msgid "profile: {boss} {settings}"
+msgstr "首領配置：{boss} {settings}"
+
+#, python-brace-format
+msgid "teleport_to_nearest_boss {box}"
+msgstr "傳送到最近的首領：{box}"
+
+msgid "Teleport to boss failed: can not find F before entering realm"
+msgstr "傳送到首領失敗：進入副本前找不到 F 提示"
+
+#, python-brace-format
+msgid "Can not find boss level {boss_level}"
+msgstr "找不到首領等級 {boss_level}"
+
+#, python-brace-format
+msgid "teleport_to_nearest_boss {aim_boss}"
+msgstr "傳送到最近的首領：{aim_boss}"
+
+msgid "Can not find the boss octagon on map"
+msgstr "地圖上找不到首領的八邊形標記"
+
+msgid "scroll_and_click_buttons"
+msgstr "滾動並點選按鈕"
+
+msgid "start wait in combat"
+msgstr "開始等待戰鬥"
+
+#, python-brace-format
+msgid "combat_wait_time: {combat_wait_time}"
+msgstr "戰鬥等待時間：{combat_wait_time}"
+
+#, python-brace-format
+msgid "Night elapsed: {night_elapsed:.1f}s"
+msgstr "夜間已用時間：{night_elapsed:.1f}秒"
+
+msgid "boss not found"
+msgstr "找不到首領"
+
+msgid "farm 4c: death recovered, teleport to boss again"
+msgstr "四費聲骸刷取：復活成功，重新傳送到首領"
+
+#, python-brace-format
+msgid "Unknown Teleport to Boss config: {teleport_to_boss}"
+msgstr "未知的首領傳送配置：{teleport_to_boss}"
+
+#, python-brace-format
+msgid ""
+"farm 4c: exceeded recovery retries ({max_recovery_retries}), stop farming"
+msgstr "四費聲骸刷取：超過恢復重試上限（{max_recovery_retries}），停止刷取"
+
+msgid "Farm failed after walking into boss combat, teleporting again"
+msgstr "走入首領戰鬥後刷取失敗，正在重新傳送"
+
+msgid "Fenrico teleport_to_nearest_boss failed"
+msgstr "芬萊克最近首領傳送失敗"
+
+msgid "not in combat try click restart"
+msgstr "未進入戰鬥，嘗試點選重新挑戰"
+
+#, python-brace-format
+msgid "Loaded {loaded} from {total} Stars"
+msgstr "從 {total} 個星標中載入了 {loaded} 個"
+
+msgid "can not find my cords on big map!"
+msgstr "無法在大地圖上找到當前位置！"
+
+msgid "cannot find any stars, stop farming"
+msgstr "找不到任何星標，停止刷取"
+
+#, python-brace-format
+msgid "reached star {star} {distance} {star_move_distance_threshold}"
+msgstr "已到達星標 {star}，距離：{distance}，閾值：{star_move_distance_threshold}"
+
+msgid "too far from next star, stop farming"
+msgstr "距離下個星標過遠，停止刷取"
+
+msgid "Starting task"
+msgstr "開始任務"
+
+msgid "On the main screen"
+msgstr "在主頁"
+
+msgid "Five-to-one merge completed!"
+msgstr "五合一完成!"
+
+#, python-brace-format
+msgid "keeps: {count} set_name: {set_name} keep: {keeps}"
+msgstr "保留 {count} 個，套裝：{set_name}，保留項：{keeps}"
+
+msgid "Keep all; skipping"
+msgstr "儲存所有, 跳過"
+
+msgid "ATK% not selected; skipping step two"
+msgstr "沒有選擇攻擊力百分比, 跳過第二步"
+
+#, python-brace-format
+msgid "Failed to recognize stat list! {choices}"
+msgstr "屬性列表識別失敗! {choices}"
+
+#, python-brace-format
+msgid "Fewer than 5 Echoes in {set_name}"
+msgstr "{set_name} 不夠5個"
+
+#, python-brace-format
+msgid "Not in configuration: {set_name} {name}; selecting for merge!"
+msgstr "不在配置 {set_name} {name} 選擇合成!"
+
+#, python-brace-format
+msgid "Index out of range, max is {total_number}"
+msgstr "索引超出範圍，最大值為 {total_number}"
+
+msgid "Garden task completed; limit reached"
+msgstr "樂園任務完成, 已達到上限"
+
+#, python-brace-format
+msgid "Garden current: {current}"
+msgstr "當前樂園進度：{current}"
+
+#, python-brace-format
+msgid "click {name} {confidence:.3f}"
+msgstr "點選 {name}，置信度：{confidence:.3f}"
+
+msgid "click garden_get_confirm"
+msgstr "點選樂園獎勵確認按鈕"
+
+#, python-brace-format
+msgid "can not open bag with hotkey {hotkey}"
+msgstr "無法使用快捷鍵 {hotkey} 開啟揹包"
+
+msgid "All full batches of discarded Echoes have been merged."
+msgstr "所有滿批次的已棄置聲骸均已合成。"
+
+msgid "Must have 1000 discarded Echo to Run"
+msgstr "需要至少 1000 個已棄置聲骸才能執行"
+
+msgid "Add accounts and save the configuration first."
+msgstr "請先新增賬號並儲存配置。"
+
+#, python-brace-format
+msgid "ComboBox account switch failed; falling back to OCR: {error_type}"
+msgstr "ComboBox 切號失敗，回退 OCR：{error_type}"
+
+#, python-brace-format
+msgid "Account confirmation mismatch; retrying {attempt}/5"
+msgstr "賬號確認不匹配，重試 {attempt}/5"
+
+#, python-brace-format
+msgid "Cannot confirm target account {account}; stopping login."
+msgstr "無法確認目標賬號 {account}，停止登入。"
+
+#, python-brace-format
+msgid "{account} logged in successfully"
+msgstr "{account} 登入成功"
+
+#, python-brace-format
+msgid "Failed to save account run history: {error}"
+msgstr "儲存賬號執行記錄失敗：{error}"
+
+#, python-brace-format
+msgid "Account {account} not found in the login list"
+msgstr "賬號列表中未找到 {account}"
+
+msgid "ComboBox account selection had no effect."
+msgstr "ComboBox 賬號選擇未生效。"
+
+msgid "Current ComboBox account does not match the target."
+msgstr "ComboBox 當前賬號與目標不一致。"
+
+msgid "Login successful; task is set to None, skipping."
+msgstr "登入成功；執行任務為“無”，跳過任務。"
+
+msgid "click drop down no effect"
+msgstr "點選下拉選單無效"
+
+msgid "opened gray_book_boss"
+msgstr "已開啟殘象探尋"
+
+msgid "go nightmare"
+msgstr "前往夢魘巢穴"
+
+msgid "go nightmare scroll"
+msgstr "滾動查詢夢魘巢穴"
+
+msgid "nightmare nest: combat detected after pickup"
+msgstr "夢魘巢穴：拾取後檢測到戰鬥"
+
+#, python-brace-format
+msgid "nightmare nest unreachable, skip this run: {cache_key}"
+msgstr "夢魘巢穴無法到達，跳過本次：{cache_key}"
+
+msgid "nightmare nest unreachable, skip this run"
+msgstr "夢魘巢穴無法到達，跳過本次"
+
+msgid "nightmare nest: death recovered, re-enter from F2 book"
+msgstr "夢魘巢穴：復活成功，從 F2 終端重新進入"
+
+msgid "Captured echo during combat, skipping search."
+msgstr "戰鬥中已吸收聲骸，跳過搜尋。"
+
+msgid "farm echo walk find true"
+msgstr "行走搜尋聲骸成功"
+
+#, python-brace-format
+msgid "{count_box} is not complete"
+msgstr "{count_box} 尚未完成"
+
+msgid "no echo collected, re-teleport to current nest as fallback"
+msgstr "未吸收到聲骸，重新傳送到當前巢穴重試"
+
+#, python-brace-format
+msgid "skip cached unreachable nightmare nest: {cache_key}"
+msgstr "跳過已快取的無法到達的夢魘巢穴：{cache_key}"
+
+#, python-brace-format
+msgid "nightmare nest: died {deaths} times, skip this run: {cache_key}"
+msgstr "夢魘巢穴：陣亡 {deaths} 次，跳過本次：{cache_key}"
+
+msgid "farm echo walk find true after re-teleport"
+msgstr "重新傳送後行走搜尋聲骸成功"
+
+#, python-brace-format
+msgid "click {click}"
+msgstr "點選 {click}"
+
+msgid "is not claim treasure, restart challenge"
+msgstr "未出現領取獎勵提示，重新挑戰"
+
+msgid "farm_tacet: death recovered, re-enter from F2 book"
+msgstr "無音區刷取：復活成功，從 F2 終端重新進入"
+
+#, python-brace-format
+msgid ""
+"farm_tacet: exceeded recovery retries ({max_recovery_retries}), stop farming"
+msgstr "無音區刷取：超過恢復重試上限（{max_recovery_retries}），停止刷取"
+
+#, python-brace-format
+msgid "Garden finished: {texts}"
+msgstr "樂園任務結束：{texts}"
+
+#, python-brace-format
+msgid "Task is not registered or has been removed: {module}.{class_name}"
+msgstr "任務未註冊或已移除：{module}.{class_name}"
+
+msgid "accounts must be a list of accounts."
+msgstr "accounts 必須是賬號列表。"
+
+msgid "Account configuration must be an object."
+msgstr "賬號配置必須是物件。"
+
+msgid ""
+"Use the login list text with all * removed as the account ID; it must not be"
+" empty or have leading or trailing spaces."
+msgstr "賬號標識請填寫登入列表文字去掉所有 * 後的剩餘部分，不可為空或包含首尾空格。"
+
+#, python-brace-format
+msgid "Duplicate account ID {account}; change it before saving."
+msgstr "賬號標識 {account} 重複，請修改後再儲存。"
+
+#, python-brace-format
+msgid "Enabled state for account {account} must be a boolean."
+msgstr "賬號 {account} 的啟用狀態必須是布林值。"
+
+#, python-brace-format
+msgid "Account {account} is missing its task field; select a task or None."
+msgstr "賬號 {account} 缺少執行任務欄位，請選擇任務或“無”。"
+
+msgid "Task reference must contain module and class."
+msgstr "任務標識必須包含 module 和 class。"
+
+msgid ""
+"Multi-account configuration cannot select itself or the legacy multi-account"
+" task."
+msgstr "不允許在“多賬號配置”中選擇多賬號執行器自身或舊多賬號任務。"
+
+#, python-brace-format
+msgid "Task configuration for account {account} must be an object."
+msgstr "賬號 {account} 的任務配置必須是物件。"
+
+msgid "Account run history must be an object."
+msgstr "賬號執行記錄必須是物件。"
+
+msgid "Invalid account run history format."
+msgstr "賬號執行記錄格式無效。"
+
+msgid "Multi-account configuration is missing the accounts list."
+msgstr "多賬號配置缺少 accounts 列表。"
+
+msgid "Multi-account configuration"
+msgstr "多賬號配置"
+
+msgid "Configuration saved"
+msgstr "配置已儲存"
+
+msgid "No remaining account to run; finishing multi-account daily task"
+msgstr "沒有剩餘帳號需要執行，多帳號日常任務結束"
+
+#: config.py
+msgid "Wuthering Waves"
+msgstr "鳴潮"
+
+#: src/task/MergeEchoTask.py src/task/EnhanceEchoTask.py
+#: src/task/ChangeEchoTask.py
+msgid "Echo Management"
+msgstr "聲骸管理"
+
+#: src/task/MultiAccountDailyTask.py src/task/MultiAccountConfigTask.py
+msgid "Multi-account"
+msgstr "多帳號"
+
+#: src/task/DailyTask.py src/task/FarmEchoTask.py src/task/ForgeryTask.py
+#: src/task/GardenTask.py src/task/NightmareNestTask.py
+#: src/task/SimulationTask.py
+#: src/task/TacetTask.py
+msgid "Daily Activities"
+msgstr "日常活動"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation Resource Farm"
+msgstr "刷共鳴者材料"
+
+#: src/task/CultivationTask.py
+msgid "Farm Ascension and Skill Materials for the selected Guidebook cultivation target. Skill Materials allow 3 reward claims per week. Simplified Chinese, 16:9. Uses current Waveplates only."
+msgstr "按索拉指南的培養目標刷取共鳴者突破材料和技能升級材料。技能升級材料每週只能領取 3 次獎勵。支援簡體中文和 16:9。僅使用目前的結晶波片。"
+#: src/task/CultivationTask.py
+msgid "Ascension Materials"
+msgstr "共鳴者突破材料"
+msgid "Skill Materials"
+msgstr "技能升級材料"
+msgid "Per-account Configuration"
+msgstr "分別設定"
+
+msgid "Account Configuration"
+msgstr "帳號設定"
+
+msgid "Configure Accounts"
+msgstr "設定帳號"
+
+msgid "Save and Close"
+msgstr "儲存並關閉"
+
+msgid ""
+"Configure tasks separately for each account. When disabled, run the original"
+" multi-account daily task."
+msgstr "為每個帳號分別設定任務。關閉時執行原有多帳號每日任務。"
+
+msgid "Edit account order, enabled accounts, tasks and task settings."
+msgstr "編輯帳號順序、啟用狀態、執行任務及任務設定。"
+
+msgid "Rahai Blocks (Score Mode)"
+msgstr "拉海洛方塊（積分模式）"
+
+msgid ""
+"Open the score board before starting. Keep the PC game in the foreground "
+"while the task plays."
+msgstr "啟動前開啟積分棋盤。執行時請讓電腦版遊戲保持在前景。"
+
+#: src/task/CultivationTask.py
+msgid "Combat exceeded {seconds} seconds. Stopped. Check the team and retry."
+msgstr "戰鬥超過 {seconds} 秒。已停止，請檢查隊伍後重試。"
+
+#: src/task/CultivationTask.py
+msgid "Failed to read {label}. Stopped. Check the game screen and retry."
+msgstr "無法讀取{label}。已停止，請檢查遊戲畫面後重試。"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation target page did not open. Select a cultivation target in the Guidebook."
+msgstr "未開啟培養目標頁面。請在索拉指南中選擇培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Current Waveplates"
+msgstr "目前結晶波片"
+
+#: src/task/CultivationTask.py
+msgid "Remaining Waveplates on the result screen"
+msgstr "結算頁剩餘結晶波片"
+
+#: src/task/CultivationTask.py
+msgid "{material} quantities"
+msgstr "{material}數量"
+
+#: src/task/CultivationTask.py
+msgid "{material} quantities changed. Stopped. Run the task again."
+msgstr "{material}數量已變更。已停止，請重新執行任務。"
+
+#: src/task/CultivationTask.py
+msgid "Weekly claims left for Skill Materials not recognized. Stopped. Check the cultivation target."
+msgstr "未辨識技能升級材料本週剩餘次數。已停止，請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Material details"
+msgstr "培養材料詳情"
+
+#: src/task/CultivationTask.py
+msgid "Material inventory does not match the cultivation page. Stopped. Check the cultivation target."
+msgstr "材料庫存與培養頁面不一致。已停止，請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Met"
+msgstr "已滿足"
+
+#: src/task/CultivationTask.py
+msgid "{count} missing"
+msgstr "缺少 {count} 個"
+
+#: src/task/CultivationTask.py
+msgid ", {count} weekly claims left"
+msgstr "，本週剩餘 {count} 次"
+
+#: src/task/CultivationTask.py
+msgid "{owned}/{required}, {state}"
+msgstr "{owned}/{required}，{state}"
+
+#: src/task/CultivationTask.py
+msgid "Material: {name}, owned {owned}, required {required}, {state}"
+msgstr "培養材料：{name}，持有 {owned}，需求 {required}，{state}"
+
+#: src/task/CultivationTask.py
+msgid "{material} row is missing. Stopped. Check the cultivation target."
+msgstr "{material}列已消失。已停止，請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Team page did not open. Stopped. Check the selected challenge."
+msgstr "未進入編隊頁面。已停止，請檢查前往的副本。"
+
+#: src/task/CultivationTask.py
+msgid "Echo pickup incomplete, continuing to claim materials: {error}"
+msgstr "聲骸收取未完成，繼續領取材料：{error}"
+
+#: src/task/CultivationTask.py
+msgid "Claim costs {cost} Waveplates, expected {expected}. Stopped."
+msgstr "獎勵消耗為 {cost} 點，預期為 {expected} 點。已停止。"
+
+#: src/task/CultivationTask.py
+msgid "Reward chest not found. Stopped. Make sure the battle has ended."
+msgstr "未找到獎勵箱。已停止，請確認戰鬥已結束。"
+
+#: src/task/CultivationTask.py
+msgid "Claim dialog did not open. Stopped. Check the reward chest."
+msgstr "未開啟領取獎勵確認框。已停止，請檢查獎勵箱。"
+
+#: src/task/CultivationTask.py
+msgid "Waveplates below {cost}. Claim cancelled."
+msgstr "目前結晶波片不足 {cost} 點。已取消領取。"
+
+#: src/task/CultivationTask.py
+msgid "Claim result not confirmed. Stopped. Check the rewards before running again."
+msgstr "未確認獎勵領取結果。已停止，請核對獎勵後再執行。"
+
+#: src/task/CultivationTask.py
+msgid "Unexpected cultivation material count. Stopped. Check the cultivation target."
+msgstr "培養目標材料數量異常。已停止，請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Rewards not recognized. Stopped. Check the reward screen."
+msgstr "未辨識結算獎勵。已停止，請檢查獎勵畫面。"
+
+#: src/task/CultivationTask.py
+msgid "Reward material inventory"
+msgstr "獎勵材料庫存"
+
+#: src/task/CultivationTask.py
+msgid "Reward slot 5 is {name}, not a target material. Stopped. Check the rewards."
+msgstr "結算第 5 格為{name}，不是目標材料。已停止，請核對獎勵。"
+
+#: src/task/CultivationTask.py
+msgid "Unknown material in the reward inventory. Stopped. Check the rewards."
+msgstr "獎勵庫存出現未知材料。已停止，請核對獎勵。"
+
+#: src/task/CultivationTask.py
+msgid "Reward inventory is lower than before the claim. Stopped. Check the materials."
+msgstr "獎勵庫存小於領取前庫存。已停止，請核對材料。"
+
+#: src/task/CultivationTask.py
+msgid "Target materials did not increase after the claim. Stopped. Check the rewards."
+msgstr "領取後目標材料未增加。已停止，請核對獎勵。"
+
+#: src/task/CultivationTask.py
+msgid "Result screen closed before restarting. Stopped."
+msgstr "重新挑戰前結算頁已消失。已停止。"
+
+#: src/task/CultivationTask.py
+msgid "Leaving the challenge timed out. Return to the open world manually."
+msgstr "退出副本逾時。請手動返回大世界。"
+
+#: src/task/CultivationTask.py
+msgid "{material} has 0 weekly claims left, skipped"
+msgstr "{material}本週剩餘收取次數為 0，跳過"
+
+#: src/task/CultivationTask.py
+msgid "Stop Reason"
+msgstr "停止原因"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation materials meet the target"
+msgstr "培養材料已滿足需求"
+
+#: src/task/CultivationTask.py
+msgid "Skill Materials have 0 weekly claims left"
+msgstr "技能升級材料本週剩餘收取次數為 0"
+
+#: src/task/CultivationTask.py
+msgid "Waveplate budget from the task start is used up"
+msgstr "已用完任務開始時的結晶波片預算"
+
+#: src/task/CultivationTask.py
+msgid "Waveplates below {cost}"
+msgstr "目前結晶波片不足 {cost} 點"
+
+#: src/task/CultivationTask.py
+msgid "No material row enabled"
+msgstr "未啟用任何材料列"
+
+#: src/task/CultivationTask.py
+msgid "Challenge not completed, attempt {attempt}: {error}"
+msgstr "挑戰未完成，第 {attempt} 次：{error}"
+
+#: src/task/CultivationTask.py
+msgid "Challenge failed 2 times in a row. Stopped. Check the team."
+msgstr "挑戰連續失敗 2 次。已停止，請檢查隊伍。"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation target or inventory changed after a failed challenge. Stopped."
+msgstr "挑戰失敗後培養目標或庫存發生變化。已停止。"
+
+#: src/task/CultivationTask.py
+msgid "Remaining Waveplates after the claim not confirmed. Stopped. Check the rewards."
+msgstr "未確認獎勵扣費後的剩餘體力。已停止，請核對獎勵。"
+
+#: src/task/CultivationTask.py
+msgid "{material} weekly claims used up, row finished"
+msgstr "{material}本週剩餘收取次數已用完，結束該列"
+
+#: src/task/CultivationTask.py
+msgid "This task supports Simplified Chinese and 16:9 only. Adjust and retry."
+msgstr "本任務支援簡體中文和 16:9。請調整後重試。"
+
+#: src/task/CultivationTask.py
+msgid "Failed to return to the open world. Exit manually: {error}"
+msgstr "返回大世界失敗，請手動退出：{error}"
+
+#: src/task/CultivationTask.py
+msgid "Echo Set Tacet Suppression"
+msgstr "聲骸套裝無音區"
+
+#: src/task/CultivationTask.py
+msgid "Echo Set Nightmare Nest"
+msgstr "聲骸套裝夢魘聚落"
+
+#: src/task/CultivationTask.py
+msgid "Spend Waveplates on the echo set Tacet Suppression once no material row needs them."
+msgstr "材料行不再需要體力後，用剩餘結晶波片刷聲骸套裝無音區。"
+
+#: src/task/CultivationTask.py
+msgid "Clear the echo set Nightmare Nest. Costs no Waveplates."
+msgstr "清理聲骸套裝夢魘聚落，不消耗結晶波片。"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation Target"
+msgstr "培養目標"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation Target follows the Guidebook cultivation target and the Cultivation Resource Farm task settings (Simplified Chinese, 16:9)."
+msgstr "培養目標按索拉指南中的培養目標和「刷共鳴者材料」任務設定刷取（簡體中文，16:9）。"
+
+#: src/task/CultivationTask.py
+msgid "CultivationTask Failed"
+msgstr "刷共鳴者材料失敗"
+
+#: src/task/CultivationTask.py
+msgid "Echo set row disappeared. Stopped. Check the cultivation target."
+msgstr "聲骸套裝行消失，已停止。請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Farm echo set Nightmare Nest {name} ({defeated}/{total})"
+msgstr "刷聲骸套裝夢魘聚落 {name}（{defeated}/{total}）"
+
+#: src/task/CultivationTask.py
+msgid "Farm echo set Tacet Suppression {name}"
+msgstr "刷聲骸套裝無音區 {name}"
+
+#: src/task/CultivationTask.py
+msgid "Farm the selected Guidebook cultivation target: Ascension and Skill Materials first, then the echo set Tacet Suppression with the remaining Waveplates. The echo set Nightmare Nest is always farmed. Simplified Chinese, 16:9."
+msgstr "按索拉指南的培養目標刷取：先刷共鳴者突破材料和技能升級材料，再用剩餘結晶波片刷聲骸套裝無音區；聲骸套裝夢魘聚落總會刷取。支援簡體中文和 16:9。"
+
+#: src/task/CultivationTask.py
+msgid "Nightmare Nest"
+msgstr "夢魘聚落"
+
+#: src/task/CultivationTask.py
+msgid "No Resonator material rows on the cultivation page"
+msgstr "培養頁沒有共鳴者材料行"
+
+#: src/task/CultivationTask.py
+msgid "No echo set Nightmare Nest on the cultivation page"
+msgstr "培養頁沒有聲骸套裝夢魘聚落"
+
+#: src/task/CultivationTask.py
+msgid "No echo set Tacet Suppression on the cultivation page"
+msgstr "培養頁沒有聲骸套裝無音區"
+
+#: src/task/CultivationTask.py
+msgid "Waveplates used on echo set Tacet Suppression"
+msgstr "結晶波片已用於聲骸套裝無音區"
+
+#: src/task/CultivationTask.py
+msgid "{name} already cleared ({defeated}/{total})"
+msgstr "{name} 已清理（{defeated}/{total}）"
+
+msgid "Timed out on the game login screen."
+msgstr "等待遊戲登入逾時，仍停在登入畫面。"
+
+msgid "Use Echo Box for Daily Echo"
+msgstr "使用聲骸箱子獲取每日聲骸"
+
+msgid ""
+"When needed, use an Echo box from the Bag to obtain an Echo and complete "
+"daily activities."
+msgstr "必要時，使用背包中的聲骸箱子獲取聲骸完成每日任務"
+
+#: src/task/EchoBoxMixin.py
+msgid "Echo box skipped: unsupported game language."
+msgstr "目前遊戲語言不受支援，略過聲骸箱子。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Looking for an Echo box on the current page"
+msgstr "在目前頁面尋找聲骸箱子"
+
+#: src/task/EchoBoxMixin.py
+msgid "No Echo boxes found on the current page."
+msgstr "目前頁面未找到聲骸箱子。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Used one Echo box and verified its consumption."
+msgstr "已使用 1 個聲骸箱子，並確認消耗。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Opening the Bag and locating the Special tab"
+msgstr "開啟背包並尋找特殊分類"
+
+#: src/task/EchoBoxMixin.py
+msgid "Scrolling the Bag category sidebar"
+msgstr "捲動背包分類列"
+
+#: src/task/EchoBoxMixin.py
+msgid "Could not find the Special tab in the Bag."
+msgstr "未能找到背包的特殊分類。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Reading the item name and quantity"
+msgstr "辨識物品名稱與數量"
+
+#: src/task/EchoBoxMixin.py
+msgid ""
+"Echo box result is uncertain. Check the Bag before running again; no retry "
+"was sent."
+msgstr "聲骸箱子結果待核實，未再次開箱。請檢查背包後再決定是否重新執行。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Could not reliably read the item name and quantity. No box was used."
+msgstr "無法可靠辨識物品名稱與數量，未使用箱子。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Could not uniquely locate an Echo box button."
+msgstr "無法唯一定位聲骸箱子的操作按鈕。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Using one Echo box"
+msgstr "使用 1 個聲骸箱子"
+
+#: src/task/EchoBoxMixin.py
+msgid "Keep the game in the foreground while scrolling the Bag categories."
+msgstr "捲動背包分類列時，請保持遊戲在前景。"
+
+#: src/task/DailyTask.py
+msgid "Checking daily activity after claiming rewards"
+msgstr "檢查領取獎勵後的每日活躍度"
+
+#: src/task/DailyTask.py
+msgid "Could not read daily activity. No Echo box was used."
+msgstr "無法可靠辨識每日活躍度，未使用聲骸箱子。"
+
+#: src/task/DailyTask.py
+msgid "Claiming daily rewards after using one Echo box"
+msgstr "使用 1 個聲骸箱子後領取每日獎勵"
+
+#: src/task/DailyTask.py
+msgid "Echo box daily completion failed; continuing daily tasks: {error}"
+msgstr "聲骸箱子每日補足失敗，繼續每日任務：{error}"
+
+#: src/task/DailyTask.py
+msgid "Could not return to the open world after the Echo box step: {error}"
+msgstr "聲骸箱子流程結束後返回大世界失敗：{error}"
