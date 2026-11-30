@@ -1,0 +1,84 @@
+name: 同步上游发行版
+on:
+  schedule:
+    - cron: '23 */12 * * *'
+  workflow_dispatch:
+    inputs:
+      upstream_tag:
+        description: 官方发行标签，留空自动读取最新正式版
+        type: string
+      force:
+        description: 为已集成版本上的新提交发布修订
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: nono-sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'Canda15/ok-wuthering-waves'
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 合并指定官方发行版
+        env:
+          REQUESTED: ${{ inputs.upstream_tag }}
+        shell: pwsh
+        run: |
+          $tag = $env:REQUESTED
+          if (-not $tag) {
+            $tag = gh api repos/ok-oldking/ok-wuthering-waves/releases/latest --jq .tag_name
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add upstream https://github.com/ok-oldking/ok-wuthering-waves.git
+          python scripts/sync_upstream.py sync "$tag"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "UPSTREAM_TAG=$tag" >> $env:GITHUB_ENV
+      - name: 检查版本与已发布附件
+        id: release
+        env:
+          FORCE: ${{ inputs.force }}
+        shell: pwsh
+        run: |
+          $flags = @()
+          if ($env:FORCE -eq 'true') { $flags += '--force' }
+          python scripts/sync_upstream.py plan "$env:UPSTREAM_TAG" @flags
+      - name: 验证核心流程
+        if: steps.release.outputs.create == 'true'
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/check_nono.py
+      - name: 保存版本并触发便携包发布
+        if: steps.release.outputs.build == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          CREATE: ${{ steps.release.outputs.create }}
+        shell: pwsh
+        run: |
+          if ($env:CREATE -eq 'true') {
+            git tag -a "$env:TAG" -m "$env:TAG"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            git push --atomic origin HEAD:refs/heads/master "refs/tags/$env:TAG"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          # 工作流令牌推送标签不会递归触发构建，显式派发也能补发不完整的发行包。
+          gh workflow run build.yml --repo "$env:GITHUB_REPOSITORY" --ref "$env:TAG"
