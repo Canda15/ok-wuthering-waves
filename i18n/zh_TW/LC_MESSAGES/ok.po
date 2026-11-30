@@ -2300,3 +2300,313 @@ msgstr "聲骸箱子每日補足失敗，繼續每日任務：{error}"
 #: src/task/DailyTask.py
 msgid "Could not return to the open world after the Echo box step: {error}"
 msgstr "聲骸箱子流程結束後返回大世界失敗：{error}"
+
+msgid "Character Code"
+msgstr "角色程式碼"
+
+msgid "Ask AI"
+msgstr "詢問 AI"
+
+msgid "Unsaved changes"
+msgstr "未儲存的變更"
+
+msgid "Unsaved Changes"
+msgstr "未儲存的變更"
+
+msgid "Discard unsaved character code changes?"
+msgstr "要放棄未儲存的角色程式碼變更嗎？"
+
+msgid "Saved and reloaded"
+msgstr "已儲存並重新載入"
+
+msgid "Ask AI template copied. Paste it into an AI chatbot."
+msgstr "AI 提示模板已複製。請貼到 AI 聊天機器人中。"
+
+msgid "Copied"
+msgstr "已複製"
+
+msgid "I want to implement:"
+msgstr "我想實作："
+
+msgid "Please modify the full {class_name} character automation code above."
+msgstr "請修改上方完整的 {class_name} 角色自動化程式碼。"
+
+msgid ""
+"Return only the complete modified Python code for the whole file, not a "
+"patch and not an explanation."
+msgstr "只回傳整個檔案完整修改後的 Python 程式碼，不要回傳補丁或解釋。"
+
+msgid ""
+"Keep the class name as {class_name}. Preserve imports that are still needed."
+msgstr "保持類別名稱為 {class_name}。保留仍然需要的 import。"
+
+msgid ""
+"Use this BaseChar reference while reasoning about helper methods, task APIs,"
+" state, switching, cooldowns, and combat flow:"
+msgstr "在思考輔助方法、任務 API、狀態、切人、冷卻和戰鬥流程時，請使用這個 BaseChar 參考："
+
+msgid "All fields are required."
+msgstr "所有欄位均為必填。"
+
+msgid "Choose Export Folder"
+msgstr "選擇匯出資料夾"
+
+msgid "Confirm Import"
+msgstr "確認匯入"
+
+msgid "Create Team"
+msgstr "建立隊伍"
+
+msgid "Create or import a team to edit character code."
+msgstr "建立或匯入隊伍以編輯角色程式碼。"
+
+msgid "Export Team"
+msgstr "匯出隊伍"
+
+msgid "Import"
+msgstr "匯入"
+
+msgid "Import Team"
+msgstr "匯入隊伍"
+
+msgid "Importing will override the local code for this team."
+msgstr "匯入將覆蓋此隊伍的本機程式碼。"
+
+msgid "Invalid Team Archive"
+msgstr "無效的隊伍壓縮檔"
+
+msgid "Missing Information"
+msgstr "資訊不完整"
+
+msgid "Modified"
+msgstr "修改時間"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Reset Character Code"
+msgstr "重設角色程式碼"
+
+msgid "Reset this character to built in code for this team?"
+msgstr "將此隊伍中的角色重設為內建程式碼？"
+
+msgid "Reset to Built In"
+msgstr "重設為內建程式碼"
+
+msgid "Save changes before exporting."
+msgstr "請先儲存變更再匯出。"
+
+msgid "Select 3 different characters"
+msgstr "選擇3個不同的角色"
+
+msgid "Team"
+msgstr "隊伍"
+
+msgid "Team Workshop"
+msgstr "隊伍工坊"
+
+msgid "Team character code saved and reloaded for the matching team."
+msgstr "隊伍角色程式碼已儲存，並為相符的隊伍重新載入。"
+
+msgid "Team character code saved."
+msgstr "隊伍角色程式碼已儲存。"
+
+msgid "Team created."
+msgstr "隊伍已建立。"
+
+msgid "Team exported to {path}"
+msgstr "隊伍已匯出至 {path}"
+
+msgid "Team imported and reloaded for the matching team."
+msgstr "隊伍已匯入，並為相符的隊伍重新載入。"
+
+msgid "Team imported."
+msgstr "隊伍已匯入。"
+
+msgid "Teams"
+msgstr "隊伍"
+
+msgid "The archive is for a different team."
+msgstr "此壓縮檔屬於其他隊伍。"
+
+msgid "Upload Team"
+msgstr "上傳隊伍"
+
+msgid "Workshop"
+msgstr "工坊"
+
+msgid "Workshop Error"
+msgstr "工坊錯誤"
+
+msgid "Workshop archive is too large."
+msgstr "工坊壓縮檔過大。"
+
+msgid "Workshop download URL is invalid."
+msgstr "工坊下載網址無效。"
+
+msgid "Zip files (*.zip)"
+msgstr "ZIP 檔案 (*.zip)"
+
+msgid "Workshop response is too large."
+msgstr "工坊回應過大。"
+
+msgid "Workshop returned invalid JSON."
+msgstr "工坊傳回了無效的 JSON。"
+
+msgid "Workshop response is invalid."
+msgstr "工坊回應無效。"
+
+msgid "Workshop returned a different team."
+msgstr "工坊傳回了其他隊伍。"
+
+msgid "{team_name} - Team Workshop"
+msgstr "{team_name} - 隊伍工坊"
+
+msgid "Delete Team"
+msgstr "刪除隊伍"
+
+msgid "Permanently delete the team {team}?"
+msgstr "確定要永久刪除隊伍 {team} 嗎？"
+
+msgid "Team deleted."
+msgstr "隊伍已刪除。"
+
+msgid "Export Selected"
+msgstr "匯出所選隊伍"
+
+msgid "Export Current"
+msgstr "匯出目前隊伍"
+
+msgid "No current team detected."
+msgstr "未偵測到目前隊伍。"
+
+msgid "Team Info"
+msgstr "隊伍說明"
+
+
+
+msgid "Search by team, character, author or description..."
+msgstr "搜尋隊伍、角色、作者或說明..."
+
+msgid "All Characters"
+msgstr "全部角色"
+
+msgid "Character:"
+msgstr "角色:"
+
+msgid "{count} configurations"
+msgstr "{count} 個設定"
+
+msgid "No shared code matches the search criteria."
+msgstr "未找到符合搜尋條件的設定。"
+
+msgid "Configuration Details"
+msgstr "設定詳情"
+
+msgid "Action"
+msgstr "操作"
+
+msgid "Switch to Built In Code"
+msgstr "切換為內建程式碼"
+
+msgid "Switch to Imported Code"
+msgstr "切換為匯入程式碼"
+
+msgid "Switch Character Code"
+msgstr "切換角色程式碼"
+
+msgid "Switch the whole team to built in code?"
+msgstr "將整個隊伍切換為內建程式碼？"
+
+msgid "Switch the whole team to imported code?"
+msgstr "將整個隊伍切換為匯入程式碼？"
+
+msgid "Switch"
+msgstr "切換"
+
+msgid "Switched to {target}."
+msgstr "已切換為{target}。"
+
+msgid "Switched to {target} and reloaded for the matching team."
+msgstr "已切換為{target}，並已為相符的隊伍重新載入。"
+
+msgid "built in code"
+msgstr "內建程式碼"
+
+msgid "imported code"
+msgstr "匯入程式碼"
+
+msgid "Save and Switch"
+msgstr "儲存並切換"
+
+msgid "Discard and Switch"
+msgstr "不儲存並切換"
+
+msgid "Save the current character code changes before switching?"
+msgstr "切換前是否儲存目前角色程式碼的變更？"
+
+msgid "Switch All to Built In Code"
+msgstr "切換全部隊伍角色為內建程式碼"
+
+msgid "Switch All to Imported Code"
+msgstr "切換全部隊伍角色為匯入程式碼"
+
+msgid "Switch All Team Code"
+msgstr "切換所有隊伍程式碼"
+
+msgid "Switch all teams to built in code?"
+msgstr "將所有隊伍切換為內建程式碼？"
+
+msgid "Switch all teams to imported code?"
+msgstr "將所有隊伍切換為匯入程式碼？"
+
+msgid "No team has imported code to switch."
+msgstr "沒有已匯入程式碼的隊伍可切換。"
+
+msgid "Switched {count} teams to {target}."
+msgstr "已將 {count} 個隊伍切換為{target}。"
+
+msgid "Skipped {count} teams that never imported code."
+msgstr "已跳過 {count} 個未匯入程式碼的隊伍。"
+
+msgid "Failed {count} teams."
+msgstr "{count} 個隊伍切換失敗。"
+
+msgid "Switch every team between imported and built in code"
+msgstr "在所有隊伍的匯入程式碼與內建程式碼之間一鍵切換"
+
+msgid "Imported code is in effect"
+msgstr "生效程式碼：匯入程式碼"
+
+msgid "Built in code is in effect"
+msgstr "生效程式碼：內建程式碼"
+
+msgid "Never imported code, skipped by Switch All"
+msgstr "未匯入過程式碼，切換全部時會跳過"
+
+msgid "The whole team's current code is now its imported code."
+msgstr "整個隊伍的目前程式碼已成為匯入程式碼。"
+
+msgid "Replace Imported Code"
+msgstr "取代匯入程式碼"
+
+msgid ""
+"This team runs built in code. Saving makes the whole team's current code its"
+" imported code and replaces the imported code of: {names}"
+msgstr "該隊伍目前使用內建程式碼。儲存後，整個隊伍的目前程式碼將成為匯入程式碼，並取代以下角色的匯入程式碼：{names}"
+
+msgid ""
+"The current code of {names} is neither the built in nor the imported code of"
+" this team and is lost when switching."
+msgstr "{names} 的目前程式碼既不是該隊伍的內建程式碼，也不是匯入程式碼，切換後將遺失。"
+
+msgid "Keep as Imported Code and Switch"
+msgstr "儲存為匯入程式碼並切換"
+
+msgid ""
+"Skipped {count} teams whose current code is not kept as imported code, "
+"switch them one by one."
+msgstr "已跳過 {count} 個目前程式碼未儲存為匯入程式碼的隊伍，請逐一切換。"
+
+msgid "Partially Completed"
+msgstr "部分完成"

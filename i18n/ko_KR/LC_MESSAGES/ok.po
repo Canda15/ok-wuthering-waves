@@ -2175,3 +2175,315 @@ msgstr "에코 상자로 일일 활동을 보충하지 못했습니다. 일일 �
 #: src/task/DailyTask.py
 msgid "Could not return to the open world after the Echo box step: {error}"
 msgstr "에코 상자 단계 후 오픈 월드로 돌아가지 못했습니다: {error}"
+
+msgid "Character Code"
+msgstr "캐릭터 코드"
+
+msgid "Ask AI"
+msgstr "AI에게 묻기"
+
+msgid "Unsaved changes"
+msgstr "저장되지 않은 변경 사항"
+
+msgid "Unsaved Changes"
+msgstr "저장되지 않은 변경 사항"
+
+msgid "Discard unsaved character code changes?"
+msgstr "저장하지 않은 캐릭터 코드 변경 사항을 버리시겠습니까?"
+
+msgid "Saved and reloaded"
+msgstr "저장하고 다시 불러왔습니다"
+
+msgid "Ask AI template copied. Paste it into an AI chatbot."
+msgstr "AI 요청 템플릿을 복사했습니다. AI 챗봇에 붙여넣으세요."
+
+msgid "Copied"
+msgstr "복사됨"
+
+msgid "I want to implement:"
+msgstr "구현하고 싶은 내용:"
+
+msgid "Please modify the full {class_name} character automation code above."
+msgstr "위의 {class_name} 캐릭터 자동화 코드 전체를 수정해 주세요."
+
+msgid ""
+"Return only the complete modified Python code for the whole file, not a "
+"patch and not an explanation."
+msgstr "패치나 설명이 아닌, 파일 전체의 완전히 수정된 Python 코드만 반환해 주세요."
+
+msgid ""
+"Keep the class name as {class_name}. Preserve imports that are still needed."
+msgstr "클래스 이름은 {class_name}로 유지하고, 아직 필요한 import는 보존해 주세요."
+
+msgid ""
+"Use this BaseChar reference while reasoning about helper methods, task APIs,"
+" state, switching, cooldowns, and combat flow:"
+msgstr "헬퍼 메서드, 태스크 API, 상태, 교체, 재사용 대기시간, 전투 흐름을 판단할 때 이 BaseChar 참고를 사용하세요:"
+
+msgid "All fields are required."
+msgstr "모든 항목을 입력해야 합니다."
+
+msgid "Choose Export Folder"
+msgstr "내보낼 폴더 선택"
+
+msgid "Confirm Import"
+msgstr "가져오기 확인"
+
+msgid "Create Team"
+msgstr "팀 만들기"
+
+msgid "Create or import a team to edit character code."
+msgstr "캐릭터 코드를 편집하려면 팀을 만들거나 가져오세요."
+
+msgid "Export Team"
+msgstr "팀 내보내기"
+
+msgid "Import"
+msgstr "가져오기"
+
+msgid "Import Team"
+msgstr "팀 가져오기"
+
+msgid "Importing will override the local code for this team."
+msgstr "가져오면 이 팀의 로컬 코드를 덮어씁니다."
+
+msgid "Invalid Team Archive"
+msgstr "잘못된 팀 압축 파일"
+
+msgid "Missing Information"
+msgstr "정보 누락"
+
+msgid "Modified"
+msgstr "수정 시간"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Reset Character Code"
+msgstr "캐릭터 코드 초기화"
+
+msgid "Reset this character to built in code for this team?"
+msgstr "이 팀에서 이 캐릭터를 기본 제공 코드로 초기화할까요?"
+
+msgid "Reset to Built In"
+msgstr "기본 제공 코드로 초기화"
+
+msgid "Save changes before exporting."
+msgstr "내보내기 전에 변경 사항을 저장하세요."
+
+msgid "Select 3 different characters"
+msgstr "서로 다른 캐릭터 3명 선택"
+
+msgid "Team"
+msgstr "팀"
+
+msgid "Team Workshop"
+msgstr "팀 워크숍"
+
+msgid "Team character code saved and reloaded for the matching team."
+msgstr "팀 캐릭터 코드를 저장하고 일치하는 팀에 다시 불러왔습니다."
+
+msgid "Team character code saved."
+msgstr "팀 캐릭터 코드를 저장했습니다."
+
+msgid "Team created."
+msgstr "팀을 만들었습니다."
+
+msgid "Team exported to {path}"
+msgstr "팀을 {path}에 내보냈습니다"
+
+msgid "Team imported and reloaded for the matching team."
+msgstr "팀을 가져오고 일치하는 팀에 다시 불러왔습니다."
+
+msgid "Team imported."
+msgstr "팀을 가져왔습니다."
+
+msgid "Teams"
+msgstr "팀"
+
+msgid "The archive is for a different team."
+msgstr "이 압축 파일은 다른 팀용입니다."
+
+msgid "Upload Team"
+msgstr "팀 업로드"
+
+msgid "Workshop"
+msgstr "워크숍"
+
+msgid "Workshop Error"
+msgstr "워크숍 오류"
+
+msgid "Workshop archive is too large."
+msgstr "워크숍 압축 파일이 너무 큽니다."
+
+msgid "Workshop download URL is invalid."
+msgstr "워크숍 다운로드 URL이 잘못되었습니다."
+
+msgid "Zip files (*.zip)"
+msgstr "ZIP 파일 (*.zip)"
+
+msgid "Workshop response is too large."
+msgstr "워크숍 응답이 너무 큽니다."
+
+msgid "Workshop returned invalid JSON."
+msgstr "워크숍에서 잘못된 JSON을 반환했습니다."
+
+msgid "Workshop response is invalid."
+msgstr "워크숍 응답이 잘못되었습니다."
+
+msgid "Workshop returned a different team."
+msgstr "워크숍에서 다른 팀을 반환했습니다."
+
+msgid "{team_name} - Team Workshop"
+msgstr "{team_name} - 팀 워크숍"
+
+msgid "Delete Team"
+msgstr "팀 삭제"
+
+msgid "Permanently delete the team {team}?"
+msgstr "{team} 팀을 영구적으로 삭제하시겠습니까?"
+
+msgid "Team deleted."
+msgstr "팀을 삭제했습니다."
+
+msgid "Export Selected"
+msgstr "선택한 팀 내보내기"
+
+msgid "Export Current"
+msgstr "현재 팀 내보내기"
+
+msgid "No current team detected."
+msgstr "현재 팀을 감지하지 못했습니다."
+
+msgid "Team Info"
+msgstr "팀 설명"
+
+
+
+msgid "Search by team, character, author or description..."
+msgstr "파티, 캐릭터, 제작자 또는 설명 검색..."
+
+msgid "All Characters"
+msgstr "모든 캐릭터"
+
+msgid "Character:"
+msgstr "캐릭터:"
+
+msgid "{count} configurations"
+msgstr "{count}개 구성"
+
+msgid "No shared code matches the search criteria."
+msgstr "검색 조건과 일치하는 공유 코드가 없습니다."
+
+msgid "Configuration Details"
+msgstr "구성 상세 정보"
+
+msgid "Action"
+msgstr "동작"
+
+msgid "Switch to Built In Code"
+msgstr "내장 코드로 전환"
+
+msgid "Switch to Imported Code"
+msgstr "가져온 코드로 전환"
+
+msgid "Switch Character Code"
+msgstr "캐릭터 코드 전환"
+
+msgid "Switch the whole team to built in code?"
+msgstr "파티 전체를 내장 코드로 전환하시겠습니까?"
+
+msgid "Switch the whole team to imported code?"
+msgstr "파티 전체를 가져온 코드로 전환하시겠습니까?"
+
+msgid "Switch"
+msgstr "전환"
+
+msgid "Switched to {target}."
+msgstr "{target}(으)로 전환했습니다."
+
+msgid "Switched to {target} and reloaded for the matching team."
+msgstr "{target}(으)로 전환하고 해당 파티에 다시 불러왔습니다."
+
+msgid "built in code"
+msgstr "내장 코드"
+
+msgid "imported code"
+msgstr "가져온 코드"
+
+msgid "Save and Switch"
+msgstr "저장 후 전환"
+
+msgid "Discard and Switch"
+msgstr "저장하지 않고 전환"
+
+msgid "Save the current character code changes before switching?"
+msgstr "전환하기 전에 현재 캐릭터 코드 변경 사항을 저장하시겠습니까?"
+
+msgid "Switch All to Built In Code"
+msgstr "모두 내장 코드로 전환"
+
+msgid "Switch All to Imported Code"
+msgstr "모두 가져온 코드로 전환"
+
+msgid "Switch All Team Code"
+msgstr "모든 팀 코드 전환"
+
+msgid "Switch all teams to built in code?"
+msgstr "모든 팀을 내장 코드로 전환하시겠습니까?"
+
+msgid "Switch all teams to imported code?"
+msgstr "모든 팀을 가져온 코드로 전환하시겠습니까?"
+
+msgid "No team has imported code to switch."
+msgstr "가져온 코드가 있는 팀이 없습니다."
+
+msgid "Switched {count} teams to {target}."
+msgstr "{count}개 팀을 {target}(으)로 전환했습니다."
+
+msgid "Skipped {count} teams that never imported code."
+msgstr "코드를 가져오지 않은 {count}개 팀을 건너뛰었습니다."
+
+msgid "Failed {count} teams."
+msgstr "{count}개 팀 전환에 실패했습니다."
+
+msgid "Switch every team between imported and built in code"
+msgstr "모든 팀의 가져온 코드와 내장 코드를 한 번에 전환합니다"
+
+msgid "Imported code is in effect"
+msgstr "적용 중인 코드: 가져온 코드"
+
+msgid "Built in code is in effect"
+msgstr "적용 중인 코드: 내장 코드"
+
+msgid "Never imported code, skipped by Switch All"
+msgstr "코드를 가져온 적이 없어 전체 전환에서 건너뜁니다"
+
+msgid "The whole team's current code is now its imported code."
+msgstr "팀 전체의 현재 코드가 가져온 코드가 되었습니다."
+
+msgid "Replace Imported Code"
+msgstr "가져온 코드 교체"
+
+msgid ""
+"This team runs built in code. Saving makes the whole team's current code its"
+" imported code and replaces the imported code of: {names}"
+msgstr ""
+"이 팀은 내장 코드를 사용 중입니다. 저장하면 팀 전체의 현재 코드가 가져온 코드가 되며, 다음 캐릭터의 가져온 코드를 교체합니다: "
+"{names}"
+
+msgid ""
+"The current code of {names} is neither the built in nor the imported code of"
+" this team and is lost when switching."
+msgstr "{names}의 현재 코드는 이 팀의 내장 코드도 가져온 코드도 아니므로 전환하면 사라집니다."
+
+msgid "Keep as Imported Code and Switch"
+msgstr "가져온 코드로 저장 후 전환"
+
+msgid ""
+"Skipped {count} teams whose current code is not kept as imported code, "
+"switch them one by one."
+msgstr "현재 코드가 가져온 코드로 저장되지 않은 {count}개 팀을 건너뛰었습니다. 하나씩 전환하세요."
+
+msgid "Partially Completed"
+msgstr "일부 완료"

@@ -2144,3 +2144,330 @@ msgstr ""
 msgid "Could not return to the open world after the Echo box step: {error}"
 msgstr ""
 "No se pudo volver al mundo abierto tras el paso de la caja de Eco: {error}"
+
+msgid "Character Code"
+msgstr "Código del personaje"
+
+msgid "Ask AI"
+msgstr "Preguntar a la IA"
+
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
+
+msgid "Unsaved Changes"
+msgstr "Cambios sin guardar"
+
+msgid "Discard unsaved character code changes?"
+msgstr "¿Descartar los cambios sin guardar del código del personaje?"
+
+msgid "Saved and reloaded"
+msgstr "Guardado y recargado"
+
+msgid "Ask AI template copied. Paste it into an AI chatbot."
+msgstr "Plantilla para IA copiada. Pégala en un chatbot de IA."
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "I want to implement:"
+msgstr "Quiero implementar:"
+
+msgid "Please modify the full {class_name} character automation code above."
+msgstr ""
+"Modifica el código completo de automatización del personaje {class_name} "
+"anterior."
+
+msgid ""
+"Return only the complete modified Python code for the whole file, not a "
+"patch and not an explanation."
+msgstr ""
+"Devuelve solo el código Python completo modificado de todo el archivo, no un"
+" parche ni una explicación."
+
+msgid ""
+"Keep the class name as {class_name}. Preserve imports that are still needed."
+msgstr ""
+"Mantén el nombre de la clase como {class_name}. Conserva las importaciones "
+"que sigan siendo necesarias."
+
+msgid ""
+"Use this BaseChar reference while reasoning about helper methods, task APIs,"
+" state, switching, cooldowns, and combat flow:"
+msgstr ""
+"Usa esta referencia de BaseChar para razonar sobre m?todos auxiliares, API "
+"de tareas, estado, cambios de personaje, tiempos de recarga y flujo de "
+"combate:"
+
+msgid "All fields are required."
+msgstr "Todos los campos son obligatorios."
+
+msgid "Choose Export Folder"
+msgstr "Elegir carpeta de exportación"
+
+msgid "Confirm Import"
+msgstr "Confirmar importación"
+
+msgid "Create Team"
+msgstr "Crear equipo"
+
+msgid "Create or import a team to edit character code."
+msgstr "Crea o importa un equipo para editar el código de los personajes."
+
+msgid "Export Team"
+msgstr "Exportar equipo"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Import Team"
+msgstr "Importar equipo"
+
+msgid "Importing will override the local code for this team."
+msgstr "La importación sobrescribirá el código local de este equipo."
+
+msgid "Invalid Team Archive"
+msgstr "Archivo de equipo no válido"
+
+msgid "Missing Information"
+msgstr "Falta información"
+
+msgid "Modified"
+msgstr "Modificado"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Reset Character Code"
+msgstr "Restablecer código del personaje"
+
+msgid "Reset this character to built in code for this team?"
+msgstr "¿Restablecer este personaje al código integrado para este equipo?"
+
+msgid "Reset to Built In"
+msgstr "Restablecer al integrado"
+
+msgid "Save changes before exporting."
+msgstr "Guarda los cambios antes de exportar."
+
+msgid "Select 3 different characters"
+msgstr "Selecciona 3 personajes diferentes"
+
+msgid "Team"
+msgstr "Equipo"
+
+msgid "Team Workshop"
+msgstr "Taller de equipos"
+
+msgid "Team character code saved and reloaded for the matching team."
+msgstr "Código del personaje guardado y recargado para el equipo coincidente."
+
+msgid "Team character code saved."
+msgstr "Código del personaje del equipo guardado."
+
+msgid "Team created."
+msgstr "Equipo creado."
+
+msgid "Team exported to {path}"
+msgstr "Equipo exportado a {path}"
+
+msgid "Team imported and reloaded for the matching team."
+msgstr "Equipo importado y recargado para el equipo coincidente."
+
+msgid "Team imported."
+msgstr "Equipo importado."
+
+msgid "Teams"
+msgstr "Equipos"
+
+msgid "The archive is for a different team."
+msgstr "El archivo pertenece a otro equipo."
+
+msgid "Upload Team"
+msgstr "Subir equipo"
+
+msgid "Workshop"
+msgstr "Taller"
+
+msgid "Workshop Error"
+msgstr "Error del taller"
+
+msgid "Workshop archive is too large."
+msgstr "El archivo del taller es demasiado grande."
+
+msgid "Workshop download URL is invalid."
+msgstr "La URL de descarga del taller no es válida."
+
+msgid "Zip files (*.zip)"
+msgstr "Archivos ZIP (*.zip)"
+
+msgid "Workshop response is too large."
+msgstr "La respuesta del taller es demasiado grande."
+
+msgid "Workshop returned invalid JSON."
+msgstr "El taller devolvió un JSON no válido."
+
+msgid "Workshop response is invalid."
+msgstr "La respuesta del taller no es válida."
+
+msgid "Workshop returned a different team."
+msgstr "El taller devolvió un equipo diferente."
+
+msgid "{team_name} - Team Workshop"
+msgstr "{team_name} - Taller de equipos"
+
+msgid "Delete Team"
+msgstr "Eliminar equipo"
+
+msgid "Permanently delete the team {team}?"
+msgstr "¿Eliminar permanentemente el equipo {team}?"
+
+msgid "Team deleted."
+msgstr "Equipo eliminado."
+
+msgid "Export Selected"
+msgstr "Exportar equipo seleccionado"
+
+msgid "Export Current"
+msgstr "Exportar equipo actual"
+
+msgid "No current team detected."
+msgstr "No se ha detectado el equipo actual."
+
+msgid "Team Info"
+msgstr "Info del equipo"
+
+
+
+msgid "Search by team, character, author or description..."
+msgstr "Buscar por equipo, personaje, autor o descripción..."
+
+msgid "All Characters"
+msgstr "Todos los personajes"
+
+msgid "Character:"
+msgstr "Personaje:"
+
+msgid "{count} configurations"
+msgstr "{count} configuraciones"
+
+msgid "No shared code matches the search criteria."
+msgstr "No se encontraron códigos compartidos que coincidan."
+
+msgid "Configuration Details"
+msgstr "Detalles de configuración"
+
+msgid "Action"
+msgstr "Acción"
+
+msgid "Switch to Built In Code"
+msgstr "Cambiar a código integrado"
+
+msgid "Switch to Imported Code"
+msgstr "Cambiar a código importado"
+
+msgid "Switch Character Code"
+msgstr "Cambiar código del personaje"
+
+msgid "Switch the whole team to built in code?"
+msgstr "¿Cambiar todo el equipo al código integrado?"
+
+msgid "Switch the whole team to imported code?"
+msgstr "¿Cambiar todo el equipo al código importado?"
+
+msgid "Switch"
+msgstr "Cambiar"
+
+msgid "Switched to {target}."
+msgstr "Cambiado a {target}."
+
+msgid "Switched to {target} and reloaded for the matching team."
+msgstr "Cambiado a {target} y recargado para el equipo correspondiente."
+
+msgid "built in code"
+msgstr "código integrado"
+
+msgid "imported code"
+msgstr "código importado"
+
+msgid "Save and Switch"
+msgstr "Guardar y cambiar"
+
+msgid "Discard and Switch"
+msgstr "Descartar y cambiar"
+
+msgid "Save the current character code changes before switching?"
+msgstr ""
+"¿Guardar los cambios del código del personaje actual antes de cambiar?"
+
+msgid "Switch All to Built In Code"
+msgstr "Cambiar todo a código integrado"
+
+msgid "Switch All to Imported Code"
+msgstr "Cambiar todo a código importado"
+
+msgid "Switch All Team Code"
+msgstr "Cambiar el código de todos los equipos"
+
+msgid "Switch all teams to built in code?"
+msgstr "¿Cambiar todos los equipos a código integrado?"
+
+msgid "Switch all teams to imported code?"
+msgstr "¿Cambiar todos los equipos a código importado?"
+
+msgid "No team has imported code to switch."
+msgstr "No hay equipos con código importado para cambiar."
+
+msgid "Switched {count} teams to {target}."
+msgstr "Se cambiaron {count} equipos a {target}."
+
+msgid "Skipped {count} teams that never imported code."
+msgstr "Se omitieron {count} equipos que nunca importaron código."
+
+msgid "Failed {count} teams."
+msgstr "{count} equipos no se pudieron cambiar."
+
+msgid "Switch every team between imported and built in code"
+msgstr "Cambia todos los equipos entre código importado y código integrado"
+
+msgid "Imported code is in effect"
+msgstr "Código en vigor: importado"
+
+msgid "Built in code is in effect"
+msgstr "Código en vigor: integrado"
+
+msgid "Never imported code, skipped by Switch All"
+msgstr "Nunca importó código; el cambio global lo omitirá"
+
+msgid "The whole team's current code is now its imported code."
+msgstr "El código actual de todo el equipo es ahora su código importado."
+
+msgid "Replace Imported Code"
+msgstr "Reemplazar código importado"
+
+msgid ""
+"This team runs built in code. Saving makes the whole team's current code its"
+" imported code and replaces the imported code of: {names}"
+msgstr ""
+"Este equipo usa el código integrado. Al guardar, el código actual de todo el"
+" equipo pasa a ser su código importado y reemplaza el código importado de: "
+"{names}"
+
+msgid ""
+"The current code of {names} is neither the built in nor the imported code of"
+" this team and is lost when switching."
+msgstr ""
+"El código actual de {names} no es ni el código integrado ni el importado de "
+"este equipo y se perderá al cambiar."
+
+msgid "Keep as Imported Code and Switch"
+msgstr "Guardar como código importado y cambiar"
+
+msgid ""
+"Skipped {count} teams whose current code is not kept as imported code, "
+"switch them one by one."
+msgstr ""
+"Se omitieron {count} equipos cuyo código actual no está guardado como código"
+" importado; cámbialos uno por uno."
+
+msgid "Partially Completed"
+msgstr "Completado parcialmente"
