@@ -7,10 +7,14 @@ from contextlib import contextmanager
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+import numpy as np
 import win32api
 import win32con
 import win32gui
 import win32process
+
+from ok.task.TaskExecutor import TaskExecutor
+from ok.task.exceptions import TaskDisabledException
 
 from src.nono import input_support
 from src.nono.input_modes import NonoInteraction, PostMessageTestInteraction
@@ -77,6 +81,96 @@ class TestStartPolicy(unittest.TestCase):
         self.assertEqual(names[current], PostMessageTestInteraction.__name__)
         manager.config.update(capture=CHILD_SESSION, interaction=CHILD_SESSION)
         self.assertEqual(interaction_options(manager, device)[2], [CHILD_SESSION])
+
+
+class TestForegroundPreparation(unittest.TestCase):
+    def make_executor(self, focused=False):
+        # 保留真实执行器的开始、帧缓存和取消检查，只替换窗口与捕获，避免占用桌面输入。
+        input_support.configure_inputs({'windows': {}, 'trigger_tasks': []})
+        executor = TaskExecutor.__new__(TaskExecutor)
+        executor.current_job = None
+        executor.current_task = SimpleNamespace(_enabled=True)
+        executor.thread = threading.current_thread()
+        executor.paused = False
+        executor.debug_mode = False
+        executor.exit_event = threading.Event()
+        executor._exclusive_owner = None
+        executor._frame = None
+        executor.scene = None
+        executor.blur_overlay_processor = None
+        capture = SimpleNamespace(connected=lambda: True, get_frame=Mock(return_value=np.zeros((2, 2, 3))))
+        manager = SimpleNamespace(executor=executor, capture_method=capture,
+                                  get_preferred_device=lambda: {'device': 'windows'})
+        window = SimpleNamespace(
+            visible_monitors=[], app_exit_event=executor.exit_event, stop_event=threading.Event(),
+            device_manager=manager, is_foreground=Mock(return_value=focused), bring_to_front=Mock(),
+        )
+        manager.interaction = NonoInteraction(capture, window)
+        executor.device_manager = manager
+        self.addCleanup(manager.interaction.on_destroy)
+        return executor, window, capture
+
+    def test_start_waits_for_focus_after_activation_request(self):
+        for accepted in (True, False):
+            with self.subTest(accepted=accepted):
+                executor, window, capture = self.make_executor()
+                window.bring_to_front.return_value = accepted
+                executor._frame = object()
+                executor._prepare_task_for_run(False)
+                window.bring_to_front.assert_called_once_with()
+
+                def focus_after_wait(_):
+                    self.assertEqual(wait.call_count, 1)
+                    capture.get_frame.assert_not_called()
+                    window.is_foreground.return_value = True
+
+                with patch.object(window.app_exit_event, 'wait', side_effect=focus_after_wait) as wait:
+                    self.assertIs(executor.frame, capture.get_frame.return_value)
+                wait.assert_called_once_with(.05)
+                capture.get_frame.assert_called_once()
+                window.bring_to_front.assert_called_once_with()
+
+    def test_focus_wait_can_be_cancelled(self):
+        for reason in ('task', 'window', 'exit'):
+            with self.subTest(reason=reason):
+                executor, window, capture = self.make_executor()
+                window.bring_to_front.return_value = False
+                executor._prepare_task_for_run(False)
+
+                def cancel_after_wait(_):
+                    self.assertEqual(wait.call_count, 1)
+                    if reason == 'task':
+                        executor.current_task._enabled = False
+                    elif reason == 'window':
+                        window.stop_event.set()
+                    else:
+                        window.app_exit_event.set()
+
+                with patch.object(window.app_exit_event, 'wait', side_effect=cancel_after_wait) as wait:
+                    with self.assertRaises(TaskDisabledException):
+                        _ = executor.frame
+                capture.get_frame.assert_not_called()
+                window.bring_to_front.assert_called_once_with()
+
+    def test_focus_return_releases_held_input_and_replaces_cached_frame(self):
+        executor, window, capture = self.make_executor(focused=True)
+        mode = executor.interaction
+        controller = Mock()
+        mode._held['f24'] = controller
+        executor._frame = object()
+        window.is_foreground.return_value = False
+
+        def focus_after_wait(_):
+            self.assertEqual(wait.call_count, 1)
+            controller.release.assert_called_once_with('f24')
+            capture.get_frame.assert_not_called()
+            window.is_foreground.return_value = True
+
+        with patch.object(window.app_exit_event, 'wait', side_effect=focus_after_wait) as wait:
+            self.assertIs(executor.frame, capture.get_frame.return_value)
+        self.assertFalse(mode._held)
+        capture.get_frame.assert_called_once()
+        window.bring_to_front.assert_not_called()
 
 
 @contextmanager
@@ -146,13 +240,24 @@ class TestNativeWindowInput(unittest.TestCase):
             window, capture, executor = window_model(hwnd)
             mode = PostMessageTestInteraction(capture, window)
             executor.interaction = mode
+            executor.current_task = object()
+            executor.reset_scene = Mock()
             before = win32gui.GetForegroundWindow()
             messages.clear()
-            mode.prepare_start()
+            input_support.prepare_task_input(Mock())(executor, False)
             mode.send_key('A')
             mode.click(20, 25, move=True)
             mode.input_text('A')
             mode.activate()
+            mode.on_run()
+            pump()
+            self.assertEqual(sum(target == hwnd and msg == win32con.WM_ACTIVATE
+                                 for target, msg, _, _ in messages), 1)
+            input_support.resume_task_input(Mock())(
+                SimpleNamespace(executor=executor, enabled=True, paused=True))
+            pump()
+            self.assertEqual(sum(target == hwnd and msg == win32con.WM_ACTIVATE
+                                 for target, msg, _, _ in messages), 2)
             from PySide6.QtWidgets import QApplication, QWidget
             from src.nono import input_ui
             app = QApplication.instance() or QApplication([])
@@ -164,7 +269,7 @@ class TestNativeWindowInput(unittest.TestCase):
             app.processEvents()
             pump()
             received = [(msg, wp, lp) for target, msg, wp, lp in messages if target == hwnd]
-            self.assertEqual(sum(msg == win32con.WM_ACTIVATE for msg, _, _ in received), 2)
+            self.assertEqual(sum(msg == win32con.WM_ACTIVATE for msg, _, _ in received), 3)
             self.assertIn((win32con.WM_LBUTTONDOWN, win32con.MK_LBUTTON, win32api.MAKELONG(20, 25)), received)
             self.assertIn((win32con.WM_CHAR, ord('A'), 0), received)
             self.assertIn(win32con.WM_KEYUP, [msg for msg, _, _ in received])

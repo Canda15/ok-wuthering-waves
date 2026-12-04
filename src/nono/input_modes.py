@@ -1,13 +1,10 @@
 """本机输入后端，坐标和等待时序沿用发行版的 Windows 实现。"""
 
-import ctypes
 import threading
 import time
 
 import win32con
 import win32gui
-import win32process
-import win32api
 from pywintypes import error as WindowsError
 from pynput import keyboard, mouse
 
@@ -72,22 +69,8 @@ class NonoInteraction(PynputInteraction):
         pass
 
     def prepare_start(self):
-        window = self.hwnd_window
-        if window.is_foreground() or (window.bring_to_front() and window.is_foreground()):
-            return
-        # 开始可能由后台热键或计划任务发起。只在这次显式请求中临时关联前台输入队列。
-        foreground = win32gui.GetForegroundWindow()
-        foreground_thread = win32process.GetWindowThreadProcessId(foreground)[0] if foreground else 0
-        own_thread = win32api.GetCurrentThreadId()
-        joined = foreground_thread and foreground_thread != own_thread and ctypes.windll.user32.AttachThreadInput(
-            own_thread, foreground_thread, True)
-        try:
-            focused = window.bring_to_front() and window.is_foreground()
-        finally:
-            if joined:
-                ctypes.windll.user32.AttachThreadInput(own_thread, foreground_thread, False)
-        if not focused:
-            raise RuntimeError('无法将游戏窗口切到前台')
+        # 沿用原版的一次置前请求；焦点延迟或系统拒绝时，由现有捕获门禁等待并响应取消。
+        super().on_run()
 
     def release_all(self):
         with self._lock:
