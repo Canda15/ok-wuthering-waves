@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 
 
@@ -19,7 +20,7 @@ ORIGIN = "https://github.com/Canda15/nono-update.git"
 ARCHIVE = "NoNo-win32-portable.zip"
 
 
-def run(command, cwd, *, capture=False, timeout=1800, env=None):
+def process_environment(command, env=None):
     if env is None:
         env = dict(os.environ, PYTHONUTF8="1")
     if str(command[0]).lower().endswith("nono.exe"):
@@ -27,8 +28,13 @@ def run(command, cwd, *, capture=False, timeout=1800, env=None):
         env = dict(env, __COMPAT_LAYER="RunAsInvoker")
         for key in ("VIRTUAL_ENV", "PYTHONHOME", "PYTHONPATH", "PIP_TARGET", "PIP_PREFIX"):
             env.pop(key, None)
+    return env
+
+
+def run(command, cwd, *, capture=False, timeout=1800, env=None):
     process = subprocess.run(command, cwd=cwd, check=True, capture_output=capture, timeout=timeout,
-                             env=env, encoding="utf-8", errors="replace", creationflags=subprocess.CREATE_NO_WINDOW)
+                             env=process_environment(command, env), encoding="utf-8", errors="replace",
+                             creationflags=subprocess.CREATE_NO_WINDOW)
     return process.stdout.strip() if capture else None
 
 
@@ -199,6 +205,117 @@ print(json.dumps([s.value, sys.executable, sys.prefix, os.environ['NONO_USER_DAT
     return user_root
 
 
+def shortcut_state():
+    import ctypes
+    paths = []
+    for folder in (0x10, 0x1A):  # 桌面、漫游应用数据；与启动器使用的 Windows 目录一致。
+        buffer = ctypes.create_unicode_buffer(32768)
+        if ctypes.windll.shell32.SHGetFolderPathW(None, folder, None, 0, buffer) != 0:
+            raise RuntimeError("无法取得快捷方式验收目录")
+        directory = Path(buffer.value)
+        if folder == 0x1A:
+            directory /= "Microsoft/Windows/Start Menu/Programs"
+        paths.extend(directory.glob("NoNo*.lnk"))
+    return {str(path): (path.stat().st_mtime_ns, hashlib.sha256(path.read_bytes()).hexdigest()) for path in paths}
+
+
+def verify_launcher(folder, expected_version):
+    import ctypes
+    import psutil
+    from ctypes import wintypes
+    find_window = ctypes.windll.user32.FindWindowW
+    find_window.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR]
+    find_window.restype = wintypes.HWND
+    if find_window("com.canda15.nono-sic", "com.canda15.nono-siw"):
+        raise RuntimeError("已有 NoNo 启动器正在运行，不能隔离验收更新入口")
+    app = folder / "data/apps/NoNo"
+    main = app / "working/main.py"
+    original = main.read_bytes()
+    state_path = app / "app.json"
+    original_state = state_path.read_bytes()
+    report = app / "launcher-probe.json"
+    stop = app / "launcher-probe-stop"
+    report.unlink(missing_ok=True)
+    stop.unlink(missing_ok=True)
+    # 临时替换解压验收副本的业务脚本，实际入口、原生宿主和启动环境全部保持真实路径。
+    code = '''import ctypes, json, os, pathlib, sys, time, traceback
+result = {"version": os.environ.get("PYAPPIFY_VERSION"), "executable": sys.executable,
+          "launcher": os.environ.get("PYAPPIFY_EXECUTABLE")}
+image = ctypes.create_unicode_buffer(32768)
+ctypes.windll.kernel32.GetModuleFileNameW(None, image, len(image))
+result["image"] = image.value
+try:
+    import pyappify
+    result["versions"] = pyappify.get_version_list(timeout=60)
+except Exception:
+    result["error"] = traceback.format_exc()
+report = pathlib.Path("../launcher-probe.json")
+temporary = report.with_suffix(".tmp")
+temporary.write_text(json.dumps(result), encoding="utf-8")
+temporary.replace(report)
+deadline = time.monotonic() + 120
+while not pathlib.Path("../launcher-probe-stop").exists() and time.monotonic() < deadline:
+    time.sleep(0.1)
+'''
+    before = shortcut_state()
+    process = None
+    try:
+        main.write_text(code, encoding="utf-8")
+        state = read_json(state_path)
+        state.update(auto_start=True, update_method="MANUAL_UPDATE", running=False)
+        write_json(state_path, state)
+        command = [str(folder / "NoNo.exe")]
+        # 防止外层测试环境伪造版本或启用 PyAppify 的模拟版本列表。
+        env = {key: value for key, value in os.environ.items() if not key.startswith("PYAPPIFY_")}
+        startup = subprocess.STARTUPINFO()
+        startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        with (folder / "launcher-probe.log").open("w", encoding="utf-8") as log:
+            process = subprocess.Popen(command, cwd=folder, env=process_environment(command, env),
+                                       stdout=log, stderr=log, startupinfo=startup,
+                                       creationflags=subprocess.CREATE_NO_WINDOW)
+            deadline = time.monotonic() + 90
+            # 上游启动监测最多等待 10 秒；让监测后的快捷方式阶段也有机会执行。
+            monitored = None
+            while time.monotonic() < deadline:
+                if report.exists():
+                    if monitored is None:
+                        monitored = time.monotonic() + 12
+                    if time.monotonic() >= monitored:
+                        break
+                if process.poll() is not None:
+                    raise RuntimeError(f"启动器在验收完成前退出：{process.returncode}")
+                time.sleep(0.2)
+            else:
+                raise RuntimeError(f"启动器更新入口验收超时，日志：{folder / 'launcher-probe.log'}")
+        result = read_json(report)
+        exe = app / "working/selfhost/NoNo.exe"
+        if (result.get("error") or result["version"] != "1.2.8"
+                or Path(result["launcher"]) != folder / "NoNo.exe"
+                or Path(result["executable"]) != exe or Path(result["image"]) != exe
+                or expected_version not in [entry["version"] for entry in result.get("versions", [])]):
+            raise RuntimeError(f"实际启动器环境或更新入口错误：{result}")
+        if shortcut_state() != before:
+            raise RuntimeError("启动器创建或修改了用户快捷方式")
+        print(f"已验证启动器 {result['version']} 的实际更新入口及快捷方式：{expected_version}", flush=True)
+    finally:
+        stop.touch()
+        try:
+            if process is not None and process.poll() is None:
+                children = psutil.Process(process.pid).children(recursive=True)
+                process.terminate()
+                process.wait(timeout=10)
+                for child in children:
+                    try:
+                        child.terminate()
+                    except psutil.NoSuchProcess:
+                        pass
+                psutil.wait_procs(children, timeout=10)
+        finally:
+            main.write_bytes(original)
+            state_path.write_bytes(original_state)
+            stop.unlink(missing_ok=True)
+
+
 def pack(snapshot, folder, tag, output):
     folder.mkdir()
     shutil.copyfile(ROOT / "build/launcher-dist/NoNo.exe", folder / "NoNo.exe")
@@ -274,8 +391,10 @@ def verify_update(archive, snapshot, folder, tag):
     state["keep_releases"] = None
     write_json(app / "app.json", state)
     bare_git(app / "repo", "remote", "set-url", "origin", url)
+    verify_launcher(folder, candidate)
     setup(folder, candidate)
     probe(app)
+    verify_launcher(folder, candidate)
     if read_json(team) != {"name": "便携升级验证"}:
         raise RuntimeError("升级未保留工坊用户配置")
 

@@ -1,0 +1,76 @@
+diff --git a/src-tauri/src/app_service.rs b/src-tauri/src/app_service.rs
+--- a/src-tauri/src/app_service.rs
++++ b/src-tauri/src/app_service.rs
+@@ -10,7 +10,7 @@
+ use crate::utils::file::delete_dir_if_exist;
+ use crate::utils::locale::get_locale;
+ use crate::utils::path::{get_app_base_path, get_app_working_dir_path, get_python_dir};
+-use crate::utils::window::{send_notification, update_app_shortcuts};
++use crate::utils::window::send_notification;
+ use crate::{
+     app::{
+         get_app_config_json_path, load_app_config_from_json, read_embedded_app,
+@@ -1745,61 +1745,7 @@
+     )
+     .await?;
+ 
+-    if check_running_on_start(&app_name).await? {
+-        emit_info!(
+-            app_name,
+-            "App startup confirmed. Creating or updating Windows shortcuts..."
+-        );
+-        let icon_path = resolve_app_shortcut_icon_path(&app_name, &app_snapshot.icon).await;
+-        if icon_path.is_none() {
+-            emit_info!(
+-                app_name,
+-                "No Windows-compatible app icon was found; the shortcut will use the target executable icon."
+-            );
+-        }
+-        let (shortcut_target, shortcut_arguments) =
+-            match build_app_shortcut_command(&app_name, &profile_to_run_with, &working_dir).await {
+-                Ok(command) => command,
+-                Err(error) => {
+-                    emit_error!(app_name, "Failed to prepare the app shortcut: {}", error);
+-                    return Err(error.into());
+-                }
+-            };
+-        emit_info!(
+-            app_name,
+-            "Shortcut target: {} (arguments: {:?}, icon: {:?}, run as admin: {})",
+-            shortcut_target.display(),
+-            shortcut_arguments,
+-            icon_path,
+-            profile_to_run_with.is_admin()
+-        );
+-        if let Err(error) = update_app_shortcuts(
+-            app_handle,
+-            app_name.clone(),
+-            shortcut_target,
+-            shortcut_arguments,
+-            working_dir,
+-            icon_path,
+-            profile_to_run_with.is_admin(),
+-        )
+-        .await
+-        {
+-            emit_error!(
+-                app_name,
+-                "Failed to create or update Windows shortcuts: {}",
+-                error
+-            );
+-            return Err(error);
+-        }
+-        emit_info!(
+-            app_name,
+-            "Windows app shortcuts were created or updated successfully."
+-        );
+-    } else {
+-        emit_info!(
+-            app_name,
+-            "Skipping shortcut creation because the app process was not detected after startup."
+-        );
+-    }
++    // 便携启动只更新运行状态，快捷方式由用户自行管理。
++    check_running_on_start(&app_name).await?;
+     Ok(())
+ }
