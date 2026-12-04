@@ -1059,8 +1059,8 @@ msgid "Merge Discarded Echoes"
 msgstr "融合已弃置声骸"
 
 msgid ""
-"Must have 1000 discarded Echo to Run, Merge discarded Echoes in full "
-"batches of 100."
+"Must have 1000 discarded Echo to Run, Merge discarded Echoes in full batches"
+" of 100."
 msgstr "运行前必须有1000个已弃置声骸，每批融合100个。"
 
 msgid "Bag Key"
@@ -1087,13 +1087,18 @@ msgstr "已弃置声骸超过1000时融合"
 msgid "Additional Tasks to Run After Daily Task"
 msgstr "每日任务后运行的附加任务"
 
-msgid "Nightmare Nest runs after stamina farming. If Tacet Suppression yielded rewards, daily rewards are claimed before Nightmare Nest."
+msgid ""
+"Nightmare Nest runs after stamina farming. If Tacet Suppression yielded "
+"rewards, daily rewards are claimed before Nightmare Nest."
 msgstr "梦魇巢穴会在消耗波片后运行。如果已领取无音区奖励，会先领取每日奖励，再刷梦魇巢穴。"
 
-msgid "Teleport and Farm 4C Echo requires \"Teleport to Boss\" to be enabled in Farm Echo Task."
+msgid ""
+"Teleport and Farm 4C Echo requires \"Teleport to Boss\" to be enabled in "
+"Farm Echo Task."
 msgstr "选择“传送并刷取4C声骸”时，必须在刷取声骸任务中启用“传送至首领”。"
 
-msgid "Auto Farm all Nightmare Nest requires at least one \"Which to Farm\" option."
+msgid ""
+"Auto Farm all Nightmare Nest requires at least one \"Which to Farm\" option."
 msgstr "选择“自动刷取所有梦魇巢穴”时，“刷取目标”必须至少选择一项。"
 
 msgid "Daily Task Completed"
@@ -1207,7 +1212,9 @@ msgstr "景燃"
 msgid "Multi Account Config Task"
 msgstr "多账号配置执行"
 
-msgid "Log in to accounts in card order and run tasks with independent configurations"
+msgid ""
+"Log in to accounts in card order and run tasks with independent "
+"configurations"
 msgstr "按卡片顺序登录账号，并使用各账号的独立配置执行任务"
 
 msgid "Hsin"
@@ -1218,7 +1225,6 @@ msgstr "特异梦魇"
 
 msgid "Which Special Nightmare to Teleport"
 msgstr "传送到第几个特异梦魇"
-
 
 msgid "Failed to read game assets quality config. Starting with HD assets."
 msgstr "读取游戏资源画质配置失败，将使用高清（HD）资源启动。"
@@ -1841,8 +1847,7 @@ msgstr "多账号"
 
 #: src/task/DailyTask.py src/task/FarmEchoTask.py src/task/ForgeryTask.py
 #: src/task/GardenTask.py src/task/NightmareNestTask.py
-#: src/task/SimulationTask.py
-#: src/task/TacetTask.py
+#: src/task/SimulationTask.py src/task/TacetTask.py
 msgid "Daily Activities"
 msgstr "日常活动"
 
@@ -1851,11 +1856,16 @@ msgid "Cultivation Resource Farm"
 msgstr "刷共鸣者材料"
 
 #: src/task/CultivationTask.py
-msgid "Farm Ascension and Skill Materials for the selected Guidebook cultivation target. Skill Materials allow 3 reward claims per week. Simplified Chinese, 16:9. Uses current Waveplates only."
+msgid ""
+"Farm Ascension and Skill Materials for the selected Guidebook cultivation "
+"target. Skill Materials allow 3 reward claims per week. Simplified Chinese, "
+"16:9. Uses current Waveplates only."
 msgstr "按索拉指南的培养目标刷取共鸣者突破材料和技能升级材料。技能升级材料每周只能领取 3 次奖励。支持简体中文和 16:9。仅使用当前结晶波片。"
+
 #: src/task/CultivationTask.py
 msgid "Ascension Materials"
 msgstr "共鸣者突破材料"
+
 msgid "Skill Materials"
 msgstr "技能升级材料"
 
@@ -1896,7 +1906,9 @@ msgid "Failed to read {label}. Stopped. Check the game screen and retry."
 msgstr "{label}识别失败。已停止，请检查游戏界面后重试。"
 
 #: src/task/CultivationTask.py
-msgid "Cultivation target page did not open. Select a cultivation target in the Guidebook."
+msgid ""
+"Cultivation target page did not open. Select a cultivation target in the "
+"Guidebook."
 msgstr "未打开培养目标页。请在索拉指南中选择培养目标。"
 
 #: src/task/CultivationTask.py
@@ -1916,7 +1928,9 @@ msgid "{material} quantities changed. Stopped. Run the task again."
 msgstr "{material}数量发生变化。已停止，请重新运行任务。"
 
 #: src/task/CultivationTask.py
-msgid "Weekly claims left for Skill Materials not recognized. Stopped. Check the cultivation target."
+msgid ""
+"Weekly claims left for Skill Materials not recognized. Stopped. Check the "
+"cultivation target."
 msgstr "未识别技能升级材料本周剩余次数。已停止，请检查培养目标。"
 
 #: src/task/CultivationTask.py
@@ -1924,7 +1938,9 @@ msgid "Material details"
 msgstr "培养材料详情"
 
 #: src/task/CultivationTask.py
-msgid "Material inventory does not match the cultivation page. Stopped. Check the cultivation target."
+msgid ""
+"Material inventory does not match the cultivation page. Stopped. Check the "
+"cultivation target."
 msgstr "材料库存与培养页不一致。已停止，请检查培养目标。"
 
 #: src/task/CultivationTask.py
@@ -1976,11 +1992,14 @@ msgid "Waveplates below {cost}. Claim cancelled."
 msgstr "当前结晶波片不足 {cost} 点。已取消领取。"
 
 #: src/task/CultivationTask.py
-msgid "Claim result not confirmed. Stopped. Check the rewards before running again."
+msgid ""
+"Claim result not confirmed. Stopped. Check the rewards before running again."
 msgstr "未确认奖励领取结果。已停止，请核对奖励后再运行。"
 
 #: src/task/CultivationTask.py
-msgid "Unexpected cultivation material count. Stopped. Check the cultivation target."
+msgid ""
+"Unexpected cultivation material count. Stopped. Check the cultivation "
+"target."
 msgstr "培养目标材料数量异常。已停止，请检查培养目标。"
 
 #: src/task/CultivationTask.py
@@ -1992,7 +2011,8 @@ msgid "Reward material inventory"
 msgstr "奖励材料库存"
 
 #: src/task/CultivationTask.py
-msgid "Reward slot 5 is {name}, not a target material. Stopped. Check the rewards."
+msgid ""
+"Reward slot 5 is {name}, not a target material. Stopped. Check the rewards."
 msgstr "结算第 5 格为{name}，不是目标材料。已停止，请核对奖励。"
 
 #: src/task/CultivationTask.py
@@ -2000,11 +2020,15 @@ msgid "Unknown material in the reward inventory. Stopped. Check the rewards."
 msgstr "奖励库存出现未知材料。已停止，请核对奖励。"
 
 #: src/task/CultivationTask.py
-msgid "Reward inventory is lower than before the claim. Stopped. Check the materials."
+msgid ""
+"Reward inventory is lower than before the claim. Stopped. Check the "
+"materials."
 msgstr "奖励库存小于领取前库存。已停止，请核对材料。"
 
 #: src/task/CultivationTask.py
-msgid "Target materials did not increase after the claim. Stopped. Check the rewards."
+msgid ""
+"Target materials did not increase after the claim. Stopped. Check the "
+"rewards."
 msgstr "领取后目标材料未增加。已停止，请核对奖励。"
 
 #: src/task/CultivationTask.py
@@ -2052,11 +2076,14 @@ msgid "Challenge failed 2 times in a row. Stopped. Check the team."
 msgstr "挑战连续失败 2 次。已停止，请检查队伍。"
 
 #: src/task/CultivationTask.py
-msgid "Cultivation target or inventory changed after a failed challenge. Stopped."
+msgid ""
+"Cultivation target or inventory changed after a failed challenge. Stopped."
 msgstr "挑战失败后培养目标或库存发生变化。已停止。"
 
 #: src/task/CultivationTask.py
-msgid "Remaining Waveplates after the claim not confirmed. Stopped. Check the rewards."
+msgid ""
+"Remaining Waveplates after the claim not confirmed. Stopped. Check the "
+"rewards."
 msgstr "未确认奖励扣费后的剩余体力。已停止，请核对奖励。"
 
 #: src/task/CultivationTask.py
@@ -2080,7 +2107,9 @@ msgid "Echo Set Nightmare Nest"
 msgstr "声骸套装梦魇聚落"
 
 #: src/task/CultivationTask.py
-msgid "Spend Waveplates on the echo set Tacet Suppression once no material row needs them."
+msgid ""
+"Spend Waveplates on the echo set Tacet Suppression once no material row "
+"needs them."
 msgstr "材料行不再需要体力后，用剩余结晶波片刷声骸套装无音区。"
 
 #: src/task/CultivationTask.py
@@ -2092,7 +2121,9 @@ msgid "Cultivation Target"
 msgstr "培养目标"
 
 #: src/task/CultivationTask.py
-msgid "Cultivation Target follows the Guidebook cultivation target and the Cultivation Resource Farm task settings (Simplified Chinese, 16:9)."
+msgid ""
+"Cultivation Target follows the Guidebook cultivation target and the "
+"Cultivation Resource Farm task settings (Simplified Chinese, 16:9)."
 msgstr "培养目标按索拉指南中的培养目标和“刷共鸣者材料”任务设置刷取（简体中文，16:9）。"
 
 #: src/task/CultivationTask.py
@@ -2112,8 +2143,13 @@ msgid "Farm echo set Tacet Suppression {name}"
 msgstr "刷声骸套装无音区 {name}"
 
 #: src/task/CultivationTask.py
-msgid "Farm the selected Guidebook cultivation target: Ascension and Skill Materials first, then the echo set Tacet Suppression with the remaining Waveplates. The echo set Nightmare Nest is always farmed. Simplified Chinese, 16:9."
-msgstr "按索拉指南的培养目标刷取：先刷共鸣者突破材料和技能升级材料，再用剩余结晶波片刷声骸套装无音区；声骸套装梦魇聚落总会刷取。支持简体中文和 16:9。"
+msgid ""
+"Farm the selected Guidebook cultivation target: Ascension and Skill "
+"Materials first, then the echo set Tacet Suppression with the remaining "
+"Waveplates. The echo set Nightmare Nest is always farmed. Simplified "
+"Chinese, 16:9."
+msgstr ""
+"按索拉指南的培养目标刷取：先刷共鸣者突破材料和技能升级材料，再用剩余结晶波片刷声骸套装无音区；声骸套装梦魇聚落总会刷取。支持简体中文和 16:9。"
 
 #: src/task/CultivationTask.py
 msgid "Nightmare Nest"
@@ -2223,6 +2259,12 @@ msgstr "声骸箱子日常补足失败，继续每日任务：{error}"
 #: src/task/DailyTask.py
 msgid "Could not return to the open world after the Echo box step: {error}"
 msgstr "声骸箱子流程结束后返回大世界失败：{error}"
+
+#: src/task/DailyTask.py
+msgid ""
+"Cultivation Target requires Simplified Chinese; farming Tacet Suppression "
+"instead."
+msgstr "培养目标仅支持简体中文，改为刷无音区。"
 
 msgid "Character Code"
 msgstr "角色代码"

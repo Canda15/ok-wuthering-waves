@@ -914,8 +914,8 @@ msgid "Merge Discarded Echoes"
 msgstr "Fusionar ecos descartados"
 
 msgid ""
-"Must have 1000 discarded Echo to Run, Merge discarded Echoes in full "
-"batches of 100."
+"Must have 1000 discarded Echo to Run, Merge discarded Echoes in full batches"
+" of 100."
 msgstr ""
 "Debe haber 1000 ecos descartados para ejecutarse. Fusiona ecos descartados "
 "en lotes completos de 100."
@@ -933,7 +933,9 @@ msgid "Check Discarded Echo"
 msgstr "Comprobar ecos descartados"
 
 msgid "After daily tasks, check for 1000 discarded Echoes and merge them."
-msgstr "Después de las tareas diarias, comprueba si hay 1000 ecos descartados y fusiónalos."
+msgstr ""
+"Después de las tareas diarias, comprueba si hay 1000 ecos descartados y "
+"fusiónalos."
 
 msgid "Teleport and Farm 4C Echo"
 msgstr "Teletransportarse y farmear eco de coste 4"
@@ -944,20 +946,34 @@ msgstr "Fusionar ecos si hay más de 1000 descartados"
 msgid "Additional Tasks to Run After Daily Task"
 msgstr "Tareas adicionales para ejecutar después de la tarea diaria"
 
-msgid "Nightmare Nest runs after stamina farming. If Tacet Suppression yielded rewards, daily rewards are claimed before Nightmare Nest."
-msgstr "El Nido de pesadilla se hace después de gastar energía. Si se obtuvieron recompensas en Supresión Tácita, se reclaman las recompensas diarias antes de entrar al Nido de pesadilla."
+msgid ""
+"Nightmare Nest runs after stamina farming. If Tacet Suppression yielded "
+"rewards, daily rewards are claimed before Nightmare Nest."
+msgstr ""
+"El Nido de pesadilla se hace después de gastar energía. Si se obtuvieron "
+"recompensas en Supresión Tácita, se reclaman las recompensas diarias antes "
+"de entrar al Nido de pesadilla."
 
-msgid "Teleport and Farm 4C Echo requires \"Teleport to Boss\" to be enabled in Farm Echo Task."
-msgstr "Teletransportarse y farmear eco de coste 4 requiere activar \"Teletransportarse al jefe\" en la tarea de farmeo de ecos."
+msgid ""
+"Teleport and Farm 4C Echo requires \"Teleport to Boss\" to be enabled in "
+"Farm Echo Task."
+msgstr ""
+"Teletransportarse y farmear eco de coste 4 requiere activar "
+"\"Teletransportarse al jefe\" en la tarea de farmeo de ecos."
 
-msgid "Auto Farm all Nightmare Nest requires at least one \"Which to Farm\" option."
-msgstr "Farmear automáticamente todos los nidos de pesadilla requiere seleccionar al menos una opción en \"Qué farmear\"."
+msgid ""
+"Auto Farm all Nightmare Nest requires at least one \"Which to Farm\" option."
+msgstr ""
+"Farmear automáticamente todos los nidos de pesadilla requiere seleccionar al"
+" menos una opción en \"Qué farmear\"."
 
 msgid "Daily Task Completed"
 msgstr "Tarea diaria completada"
 
 msgid "Daily task completed, start teleport to farm 4C echo"
-msgstr "Tarea diaria completada; iniciando teletransporte para farmear ecos de coste 4"
+msgstr ""
+"Tarea diaria completada; iniciando teletransporte para farmear ecos de coste"
+" 4"
 
 msgid "can't find dialog right button"
 msgstr "No se puede encontrar el botón derecho del diálogo"
@@ -975,7 +991,9 @@ msgid "🌸 Auto Pick"
 msgstr "🌸 Recolección automática"
 
 msgid "🎛️ 批量修改声骸主属性(仅支持简中游戏语言)"
-msgstr "🎛️ Modificar atributos principales de Ecos por lotes (solo chino simplificado)"
+msgstr ""
+"🎛️ Modificar atributos principales de Ecos por lotes (solo chino "
+"simplificado)"
 
 msgid "📅 Daily Task"
 msgstr "📅 Tarea diaria"
@@ -984,7 +1002,9 @@ msgid "🩺 Diagnosis"
 msgstr "🩺 Diagnóstico"
 
 msgid "⬆️ 批量强化声骸(游戏与okww语言必须为简体/繁体中文)"
-msgstr "⬆️ Mejorar Ecos por lotes (el juego y okww deben usar chino simplificado/tradicional)"
+msgstr ""
+"⬆️ Mejorar Ecos por lotes (el juego y okww deben usar chino "
+"simplificado/tradicional)"
 
 msgid "🌀 Farm 4C Echo in Dungeon/World"
 msgstr "🌀 Farmear Eco 4C en mazmorra/mundo"
@@ -1026,13 +1046,21 @@ msgid "🌊 Tacet Suppression"
 msgstr "🌊 Supresión Tacet"
 
 msgid "点击B进入背包, 在过滤器中选择需要修改主属性的声骸, 并按照等级从0排序后开始."
-msgstr "Pulsa B para abrir la mochila, selecciona en el filtro los Ecos cuyo atributo principal quieras modificar y ordénalos por nivel desde 0 antes de comenzar."
+msgstr ""
+"Pulsa B para abrir la mochila, selecciona en el filtro los Ecos cuyo "
+"atributo principal quieras modificar y ordénalos por nivel desde 0 antes de "
+"comenzar."
 
 msgid "点击B进入背包, 在过滤器中选择需要强化的声骸, 并按照等级从0排序后开始."
-msgstr "Pulsa B para abrir la mochila, selecciona en el filtro los Ecos que quieras mejorar y ordénalos por nivel desde 0 antes de comenzar."
+msgstr ""
+"Pulsa B para abrir la mochila, selecciona en el filtro los Ecos que quieras "
+"mejorar y ordénalos por nivel desde 0 antes de comenzar."
 
 msgid "游戏与okww语言必须为简体/繁体中文,必须16:9分辨率,使用1600x900以上分辨率, 勾选需要的, 没勾的都会自动合成"
-msgstr "El juego y okww deben estar en chino simplificado/tradicional; se requiere una resolución 16:9 de al menos 1600x900. Marca lo que quieras conservar; lo no marcado se fusionará automáticamente."
+msgstr ""
+"El juego y okww deben estar en chino simplificado/tradicional; se requiere "
+"una resolución 16:9 de al menos 1600x900. Marca lo que quieras conservar; lo"
+" no marcado se fusionará automáticamente."
 
 msgid "Switch to Healer before and after Combat"
 msgstr "Cambiar al sanador antes y después del combate"
@@ -1067,8 +1095,12 @@ msgstr "Jingran"
 msgid "Multi Account Config Task"
 msgstr "Tarea de configuración multicuenta"
 
-msgid "Log in to accounts in card order and run tasks with independent configurations"
-msgstr "Inicia sesión en el orden de las tarjetas y ejecuta tareas con configuraciones independientes"
+msgid ""
+"Log in to accounts in card order and run tasks with independent "
+"configurations"
+msgstr ""
+"Inicia sesión en el orden de las tarjetas y ejecuta tareas con "
+"configuraciones independientes"
 
 msgid "Special Nightmare"
 msgstr "Pesadilla especial"
@@ -1076,9 +1108,10 @@ msgstr "Pesadilla especial"
 msgid "Which Special Nightmare to Teleport"
 msgstr "Pesadilla especial a la que teletransportar"
 
-
 msgid "Failed to read game assets quality config. Starting with HD assets."
-msgstr "No se pudo leer la configuración de calidad de los recursos del juego. Se iniciará con recursos HD."
+msgstr ""
+"No se pudo leer la configuración de calidad de los recursos del juego. Se "
+"iniciará con recursos HD."
 
 msgid "Roccia C6"
 msgstr "Roccia C6 (DPS principal)"
@@ -1745,8 +1778,7 @@ msgstr "Multicuenta"
 
 #: src/task/DailyTask.py src/task/FarmEchoTask.py src/task/ForgeryTask.py
 #: src/task/GardenTask.py src/task/NightmareNestTask.py
-#: src/task/SimulationTask.py
-#: src/task/TacetTask.py
+#: src/task/SimulationTask.py src/task/TacetTask.py
 msgid "Daily Activities"
 msgstr "Actividades diarias"
 
@@ -1755,13 +1787,23 @@ msgid "Cultivation Resource Farm"
 msgstr "Farmeo de recursos de mejora"
 
 #: src/task/CultivationTask.py
-msgid "Farm Ascension and Skill Materials for the selected Guidebook cultivation target. Skill Materials allow 3 reward claims per week. Simplified Chinese, 16:9. Uses current Waveplates only."
-msgstr "Farmea materiales de ascensión y de mejora de habilidades según el objetivo de mejora seleccionado en la Guía de Solaris. Los materiales de mejora de habilidades permiten 3 recompensas por semana. Compatible con chino simplificado y 16:9. Solo utiliza las placas de onda actuales."
+msgid ""
+"Farm Ascension and Skill Materials for the selected Guidebook cultivation "
+"target. Skill Materials allow 3 reward claims per week. Simplified Chinese, "
+"16:9. Uses current Waveplates only."
+msgstr ""
+"Farmea materiales de ascensión y de mejora de habilidades según el objetivo "
+"de mejora seleccionado en la Guía de Solaris. Los materiales de mejora de "
+"habilidades permiten 3 recompensas por semana. Compatible con chino "
+"simplificado y 16:9. Solo utiliza las placas de onda actuales."
+
 #: src/task/CultivationTask.py
 msgid "Ascension Materials"
 msgstr "Materiales de ascensión"
+
 msgid "Skill Materials"
 msgstr "Materiales de mejora de habilidades"
+
 msgid "Per-account Configuration"
 msgstr "Configuración por cuenta"
 
@@ -1797,15 +1839,23 @@ msgstr ""
 
 #: src/task/CultivationTask.py
 msgid "Combat exceeded {seconds} seconds. Stopped. Check the team and retry."
-msgstr "Combate superior a {seconds} segundos. Detenido. Revisa el equipo y vuelve a intentarlo."
+msgstr ""
+"Combate superior a {seconds} segundos. Detenido. Revisa el equipo y vuelve a"
+" intentarlo."
 
 #: src/task/CultivationTask.py
 msgid "Failed to read {label}. Stopped. Check the game screen and retry."
-msgstr "No se pudo leer {label}. Detenido. Revisa la pantalla del juego y vuelve a intentarlo."
+msgstr ""
+"No se pudo leer {label}. Detenido. Revisa la pantalla del juego y vuelve a "
+"intentarlo."
 
 #: src/task/CultivationTask.py
-msgid "Cultivation target page did not open. Select a cultivation target in the Guidebook."
-msgstr "No se abrió la página de objetivos de cultivo. Selecciona un objetivo de cultivo en la Guía de Solaris."
+msgid ""
+"Cultivation target page did not open. Select a cultivation target in the "
+"Guidebook."
+msgstr ""
+"No se abrió la página de objetivos de cultivo. Selecciona un objetivo de "
+"cultivo en la Guía de Solaris."
 
 #: src/task/CultivationTask.py
 msgid "Current Waveplates"
@@ -1821,19 +1871,29 @@ msgstr "Cantidades de {material}"
 
 #: src/task/CultivationTask.py
 msgid "{material} quantities changed. Stopped. Run the task again."
-msgstr "Las cantidades de {material} cambiaron. Detenido. Vuelve a ejecutar la tarea."
+msgstr ""
+"Las cantidades de {material} cambiaron. Detenido. Vuelve a ejecutar la "
+"tarea."
 
 #: src/task/CultivationTask.py
-msgid "Weekly claims left for Skill Materials not recognized. Stopped. Check the cultivation target."
-msgstr "No se reconocieron las recompensas semanales restantes de Materiales de mejora de habilidades. Detenido. Revisa el objetivo de cultivo."
+msgid ""
+"Weekly claims left for Skill Materials not recognized. Stopped. Check the "
+"cultivation target."
+msgstr ""
+"No se reconocieron las recompensas semanales restantes de Materiales de "
+"mejora de habilidades. Detenido. Revisa el objetivo de cultivo."
 
 #: src/task/CultivationTask.py
 msgid "Material details"
 msgstr "Detalles del material de cultivo"
 
 #: src/task/CultivationTask.py
-msgid "Material inventory does not match the cultivation page. Stopped. Check the cultivation target."
-msgstr "El inventario de materiales no coincide con la página de cultivo. Detenido. Revisa el objetivo de cultivo."
+msgid ""
+"Material inventory does not match the cultivation page. Stopped. Check the "
+"cultivation target."
+msgstr ""
+"El inventario de materiales no coincide con la página de cultivo. Detenido. "
+"Revisa el objetivo de cultivo."
 
 #: src/task/CultivationTask.py
 msgid "Met"
@@ -1861,7 +1921,8 @@ msgstr "Falta la fila de {material}. Detenido. Revisa el objetivo de cultivo."
 
 #: src/task/CultivationTask.py
 msgid "Team page did not open. Stopped. Check the selected challenge."
-msgstr "No se abrió la pantalla de equipo. Detenido. Revisa el desafío seleccionado."
+msgstr ""
+"No se abrió la pantalla de equipo. Detenido. Revisa el desafío seleccionado."
 
 #: src/task/CultivationTask.py
 msgid "Echo pickup incomplete, continuing to claim materials: {error}"
@@ -1869,51 +1930,79 @@ msgstr "Recogida de ecos incompleta, se sigue reclamando materiales: {error}"
 
 #: src/task/CultivationTask.py
 msgid "Claim costs {cost} Waveplates, expected {expected}. Stopped."
-msgstr "La reclamación cuesta {cost} placas de onda, se esperaban {expected}. Detenido."
+msgstr ""
+"La reclamación cuesta {cost} placas de onda, se esperaban {expected}. "
+"Detenido."
 
 #: src/task/CultivationTask.py
 msgid "Reward chest not found. Stopped. Make sure the battle has ended."
-msgstr "No se encontró el cofre de recompensa. Detenido. Asegúrate de que el combate haya terminado."
+msgstr ""
+"No se encontró el cofre de recompensa. Detenido. Asegúrate de que el combate"
+" haya terminado."
 
 #: src/task/CultivationTask.py
 msgid "Claim dialog did not open. Stopped. Check the reward chest."
-msgstr "No se abrió el cuadro de confirmación de reclamación. Detenido. Revisa el cofre de recompensa."
+msgstr ""
+"No se abrió el cuadro de confirmación de reclamación. Detenido. Revisa el "
+"cofre de recompensa."
 
 #: src/task/CultivationTask.py
 msgid "Waveplates below {cost}. Claim cancelled."
 msgstr "Placas de onda por debajo de {cost}. Reclamación cancelada."
 
 #: src/task/CultivationTask.py
-msgid "Claim result not confirmed. Stopped. Check the rewards before running again."
-msgstr "No se confirmó el resultado de la reclamación. Detenido. Revisa las recompensas antes de volver a ejecutar."
+msgid ""
+"Claim result not confirmed. Stopped. Check the rewards before running again."
+msgstr ""
+"No se confirmó el resultado de la reclamación. Detenido. Revisa las "
+"recompensas antes de volver a ejecutar."
 
 #: src/task/CultivationTask.py
-msgid "Unexpected cultivation material count. Stopped. Check the cultivation target."
-msgstr "Cantidad anómala de materiales de cultivo. Detenido. Revisa el objetivo de cultivo."
+msgid ""
+"Unexpected cultivation material count. Stopped. Check the cultivation "
+"target."
+msgstr ""
+"Cantidad anómala de materiales de cultivo. Detenido. Revisa el objetivo de "
+"cultivo."
 
 #: src/task/CultivationTask.py
 msgid "Rewards not recognized. Stopped. Check the reward screen."
-msgstr "No se reconocieron las recompensas de liquidación. Detenido. Revisa la pantalla de recompensas."
+msgstr ""
+"No se reconocieron las recompensas de liquidación. Detenido. Revisa la "
+"pantalla de recompensas."
 
 #: src/task/CultivationTask.py
 msgid "Reward material inventory"
 msgstr "Inventario de materiales de recompensa"
 
 #: src/task/CultivationTask.py
-msgid "Reward slot 5 is {name}, not a target material. Stopped. Check the rewards."
-msgstr "El quinto espacio de liquidación es {name}, no un material objetivo. Detenido. Revisa las recompensas."
+msgid ""
+"Reward slot 5 is {name}, not a target material. Stopped. Check the rewards."
+msgstr ""
+"El quinto espacio de liquidación es {name}, no un material objetivo. "
+"Detenido. Revisa las recompensas."
 
 #: src/task/CultivationTask.py
 msgid "Unknown material in the reward inventory. Stopped. Check the rewards."
-msgstr "Apareció un material desconocido en el inventario de recompensas. Detenido. Revisa las recompensas."
+msgstr ""
+"Apareció un material desconocido en el inventario de recompensas. Detenido. "
+"Revisa las recompensas."
 
 #: src/task/CultivationTask.py
-msgid "Reward inventory is lower than before the claim. Stopped. Check the materials."
-msgstr "El inventario de recompensas es menor que antes de reclamar. Detenido. Revisa los materiales."
+msgid ""
+"Reward inventory is lower than before the claim. Stopped. Check the "
+"materials."
+msgstr ""
+"El inventario de recompensas es menor que antes de reclamar. Detenido. "
+"Revisa los materiales."
 
 #: src/task/CultivationTask.py
-msgid "Target materials did not increase after the claim. Stopped. Check the rewards."
-msgstr "Los materiales objetivo no aumentaron tras la reclamación. Detenido. Revisa las recompensas."
+msgid ""
+"Target materials did not increase after the claim. Stopped. Check the "
+"rewards."
+msgstr ""
+"Los materiales objetivo no aumentaron tras la reclamación. Detenido. Revisa "
+"las recompensas."
 
 #: src/task/CultivationTask.py
 msgid "Result screen closed before restarting. Stopped."
@@ -1921,7 +2010,9 @@ msgstr "La pantalla de resultados se cerró antes de reiniciar. Detenido."
 
 #: src/task/CultivationTask.py
 msgid "Leaving the challenge timed out. Return to the open world manually."
-msgstr "Se agotó el tiempo para salir del desafío. Vuelve manualmente al mundo abierto."
+msgstr ""
+"Se agotó el tiempo para salir del desafío. Vuelve manualmente al mundo "
+"abierto."
 
 #: src/task/CultivationTask.py
 msgid "{material} has 0 weekly claims left, skipped"
@@ -1937,7 +2028,8 @@ msgstr "Los materiales de cultivo cumplen el objetivo"
 
 #: src/task/CultivationTask.py
 msgid "Skill Materials have 0 weekly claims left"
-msgstr "Materiales de mejora de habilidades: 0 reclamaciones semanales restantes"
+msgstr ""
+"Materiales de mejora de habilidades: 0 reclamaciones semanales restantes"
 
 #: src/task/CultivationTask.py
 msgid "Waveplate budget from the task start is used up"
@@ -1960,12 +2052,19 @@ msgid "Challenge failed 2 times in a row. Stopped. Check the team."
 msgstr "El desafío falló 2 veces seguidas. Detenido. Revisa el equipo."
 
 #: src/task/CultivationTask.py
-msgid "Cultivation target or inventory changed after a failed challenge. Stopped."
-msgstr "El objetivo de cultivo o el inventario cambió tras un desafío fallido. Detenido."
+msgid ""
+"Cultivation target or inventory changed after a failed challenge. Stopped."
+msgstr ""
+"El objetivo de cultivo o el inventario cambió tras un desafío fallido. "
+"Detenido."
 
 #: src/task/CultivationTask.py
-msgid "Remaining Waveplates after the claim not confirmed. Stopped. Check the rewards."
-msgstr "No se confirmaron las placas de onda restantes tras la reclamación. Detenido. Revisa las recompensas."
+msgid ""
+"Remaining Waveplates after the claim not confirmed. Stopped. Check the "
+"rewards."
+msgstr ""
+"No se confirmaron las placas de onda restantes tras la reclamación. "
+"Detenido. Revisa las recompensas."
 
 #: src/task/CultivationTask.py
 msgid "{material} weekly claims used up, row finished"
@@ -1973,7 +2072,9 @@ msgstr "{material}: reclamaciones semanales agotadas, fila finalizada"
 
 #: src/task/CultivationTask.py
 msgid "This task supports Simplified Chinese and 16:9 only. Adjust and retry."
-msgstr "Esta tarea solo admite chino simplificado y 16:9. Ajusta la configuración y vuelve a intentarlo."
+msgstr ""
+"Esta tarea solo admite chino simplificado y 16:9. Ajusta la configuración y "
+"vuelve a intentarlo."
 
 #: src/task/CultivationTask.py
 msgid "Failed to return to the open world. Exit manually: {error}"
@@ -1988,8 +2089,12 @@ msgid "Echo Set Nightmare Nest"
 msgstr "Nido de Pesadilla del set de ecos"
 
 #: src/task/CultivationTask.py
-msgid "Spend Waveplates on the echo set Tacet Suppression once no material row needs them."
-msgstr "Gasta las Ondaplacas restantes en la Supresión Tacet del set de ecos cuando ninguna fila de materiales las necesite."
+msgid ""
+"Spend Waveplates on the echo set Tacet Suppression once no material row "
+"needs them."
+msgstr ""
+"Gasta las Ondaplacas restantes en la Supresión Tacet del set de ecos cuando "
+"ninguna fila de materiales las necesite."
 
 #: src/task/CultivationTask.py
 msgid "Clear the echo set Nightmare Nest. Costs no Waveplates."
@@ -2000,8 +2105,12 @@ msgid "Cultivation Target"
 msgstr "Objetivo de mejora"
 
 #: src/task/CultivationTask.py
-msgid "Cultivation Target follows the Guidebook cultivation target and the Cultivation Resource Farm task settings (Simplified Chinese, 16:9)."
-msgstr "Objetivo de mejora sigue el objetivo de la Guía y los ajustes de la tarea Farmeo de recursos de mejora (chino simplificado, 16:9)."
+msgid ""
+"Cultivation Target follows the Guidebook cultivation target and the "
+"Cultivation Resource Farm task settings (Simplified Chinese, 16:9)."
+msgstr ""
+"Objetivo de mejora sigue el objetivo de la Guía y los ajustes de la tarea "
+"Farmeo de recursos de mejora (chino simplificado, 16:9)."
 
 #: src/task/CultivationTask.py
 msgid "CultivationTask Failed"
@@ -2009,7 +2118,8 @@ msgstr "Falló el farmeo de recursos de mejora"
 
 #: src/task/CultivationTask.py
 msgid "Echo set row disappeared. Stopped. Check the cultivation target."
-msgstr "La fila del set de ecos desapareció. Detenido. Revisa el objetivo de mejora."
+msgstr ""
+"La fila del set de ecos desapareció. Detenido. Revisa el objetivo de mejora."
 
 #: src/task/CultivationTask.py
 msgid "Farm echo set Nightmare Nest {name} ({defeated}/{total})"
@@ -2020,8 +2130,16 @@ msgid "Farm echo set Tacet Suppression {name}"
 msgstr "Farmeando Supresión Tacet {name}"
 
 #: src/task/CultivationTask.py
-msgid "Farm the selected Guidebook cultivation target: Ascension and Skill Materials first, then the echo set Tacet Suppression with the remaining Waveplates. The echo set Nightmare Nest is always farmed. Simplified Chinese, 16:9."
-msgstr "Farmea el objetivo de mejora de la Guía: primero materiales de ascensión y habilidad, luego la Supresión Tacet del set de ecos con las Ondaplacas restantes. El Nido de Pesadilla del set siempre se farmea. Chino simplificado, 16:9."
+msgid ""
+"Farm the selected Guidebook cultivation target: Ascension and Skill "
+"Materials first, then the echo set Tacet Suppression with the remaining "
+"Waveplates. The echo set Nightmare Nest is always farmed. Simplified "
+"Chinese, 16:9."
+msgstr ""
+"Farmea el objetivo de mejora de la Guía: primero materiales de ascensión y "
+"habilidad, luego la Supresión Tacet del set de ecos con las Ondaplacas "
+"restantes. El Nido de Pesadilla del set siempre se farmea. Chino "
+"simplificado, 16:9."
 
 #: src/task/CultivationTask.py
 msgid "Nightmare Nest"
@@ -2048,7 +2166,8 @@ msgid "{name} already cleared ({defeated}/{total})"
 msgstr "{name} ya limpiado ({defeated}/{total})"
 
 msgid "Timed out on the game login screen."
-msgstr "Se agotó el tiempo de espera en la pantalla de inicio de sesión del juego."
+msgstr ""
+"Se agotó el tiempo de espera en la pantalla de inicio de sesión del juego."
 
 msgid "Use Echo Box for Daily Echo"
 msgstr "Usar cajas de Eco para las actividades diarias"
@@ -2144,6 +2263,14 @@ msgstr ""
 msgid "Could not return to the open world after the Echo box step: {error}"
 msgstr ""
 "No se pudo volver al mundo abierto tras el paso de la caja de Eco: {error}"
+
+#: src/task/DailyTask.py
+msgid ""
+"Cultivation Target requires Simplified Chinese; farming Tacet Suppression "
+"instead."
+msgstr ""
+"El Objetivo de mejora requiere chino simplificado; se usará Supresión Tácita"
+" en su lugar."
 
 msgid "Character Code"
 msgstr "Código del personaje"
