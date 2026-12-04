@@ -12,6 +12,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.upstream_merge import merge_upstream_tree
 from selfhost.versioning import (
     next_revision,
     require_version_tag,
@@ -47,7 +48,7 @@ def integrate(root, tag):
         return False
     git(root, 'fetch', '--no-tags', '--depth=1', 'upstream', base)
     # 显式使用两次官方发布之间的基线。上游对象只参与三方比较，不会成为主线的父提交。
-    tree = git(root, 'merge-tree', '--write-tree', f'--merge-base={base}', 'HEAD', incoming)
+    tree = merge_upstream_tree(root, base, incoming)
     git(root, 'read-tree', '-m', '-u', 'HEAD', tree)
     (root / SOURCE).write_text(json.dumps({'tag': tag, 'commit': incoming}, indent=2) + '\n',
                                encoding='utf-8', newline='\n')

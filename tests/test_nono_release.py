@@ -1,13 +1,18 @@
 """用独立的临时 Git 仓库验证上游快照合并和发布重试。"""
 
+import gettext
 import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
+import polib
+
 from scripts.sync_upstream import SOURCE, git, integrate, release_complete, release_plan
+from scripts.upstream_merge import BUILD, CATALOGS, CHANGELOG
 
 
 class TestPortableGit(unittest.TestCase):
@@ -44,12 +49,23 @@ class TestNoNoRelease(unittest.TestCase):
             git(repo, 'config', 'user.name', '测试')
         for repo in (self.official, self.local):
             (repo / 'tasks.txt').write_text('原版任务\n', encoding='utf-8')
-            git(repo, 'add', 'tasks.txt')
+            (repo / BUILD).parent.mkdir(parents=True)
+            (repo / BUILD).write_text('name: 原版\n步骤: 原版构建\n', encoding='utf-8')
+            (repo / CHANGELOG).write_text('# 更新说明\n\n## v3.8.18\n\n- 原版记录\n', encoding='utf-8')
+            for path in CATALOGS:
+                catalog = polib.POFile()
+                catalog.metadata = {'Content-Type': 'text/plain; charset=UTF-8',
+                                    'Plural-Forms': 'nplurals=2; plural=(n != 1);',
+                                    'Language-Team': '原版', 'Last-Translator': '原版'}
+                catalog.extend([polib.POEntry(msgid='Open', msgctxt='菜单', msgstr='打开'),
+                                polib.POEntry(msgid='Open', msgctxt='状态', msgstr='开放')])
+                self.save_catalog(repo, path, catalog)
+            git(repo, 'add', '.')
             git(repo, 'commit', '-m', repo.name)
         self.baseline = git(self.local, 'rev-parse', 'HEAD')
         self.previous = git(self.official, 'rev-parse', 'HEAD')
         git(self.official, 'tag', '-a', 'v3.8.18', '-m', 'v3.8.18')
-        (self.local / SOURCE).parent.mkdir()
+        (self.local / SOURCE).parent.mkdir(exist_ok=True)
         (self.local / SOURCE).write_text(json.dumps({'tag': 'v3.8.18', 'commit': self.previous}),
                                           encoding='utf-8')
         (self.local / 'workshop.txt').write_text('工坊\n', encoding='utf-8')
@@ -60,6 +76,51 @@ class TestNoNoRelease(unittest.TestCase):
         (self.official / 'tasks.txt').write_text('新版任务\n', encoding='utf-8')
         git(self.official, 'commit', '-am', '上游更新')
         git(self.official, 'tag', 'v3.8.19')
+
+    @staticmethod
+    def save_catalog(repo, path, catalog):
+        target = repo / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        catalog.save(str(target))
+        catalog.save_as_mofile(str(target.with_suffix('.mo')))
+
+    def prepare_release_conflicts(self):
+        for repo, tag, description in ((self.local, 'v3.8.18-xmod', 'NoNo'),
+                                        (self.official, 'v3.8.19', '新版官方')):
+            (repo / BUILD).write_text(f'name: 原版\n步骤: {description}构建\n', encoding='utf-8')
+            changelog = repo / CHANGELOG
+            changelog.write_text(changelog.read_text(encoding='utf-8').replace(
+                '## v3.8.18\n', f'## {tag}\n\n- {description}记录\n\n## v3.8.18\n'), encoding='utf-8')
+            for path in CATALOGS:
+                catalog = polib.pofile(str(repo / path))
+                if repo == self.local:
+                    catalog.metadata['Language-Team'] = 'NoNo'
+                    catalog.find('Open', msgctxt='菜单').msgstr = '开启'
+                    catalog.append(polib.POEntry(msgid='NoNo', msgstr='本地翻译', comment='保留提取注释',
+                                                tcomment='保留翻译注释', occurrences=[('src/nono.py', '10')],
+                                                flags=['python-format'], previous_msgid='旧标识'))
+                    catalog.append(polib.POEntry(msgid='待确认', msgstr='不可启用', flags=['fuzzy']))
+                    catalog.append(polib.POEntry(msgid='已废弃', msgstr='不可启用', obsolete=True))
+                else:
+                    catalog.metadata['Last-Translator'] = '新版官方'
+                    catalog.find('Open', msgctxt='状态').msgstr = '可用'
+                    catalog.append(polib.POEntry(msgid='apple', msgid_plural='apples', msgctxt='计数',
+                                                msgstr_plural={0: '一个苹果', 1: '多个苹果'}))
+                self.save_catalog(repo, path, catalog)
+            git(repo, 'commit', '-am', f'{description}发布内容')
+        git(self.official, 'tag', '-f', 'v3.8.19')
+
+    def assert_sync_conflict_preserves_checkout(self, expected):
+        git(self.local, 'status', '--porcelain')
+        head = git(self.local, 'rev-parse', 'HEAD')
+        index = (self.local / '.git/index').read_bytes()
+        files = {name: (self.local / name).read_bytes() for name in git(self.local, 'ls-files').splitlines()}
+        with self.assertRaisesRegex(RuntimeError, expected):
+            integrate(self.local, 'v3.8.19')
+        self.assertEqual(git(self.local, 'rev-parse', 'HEAD'), head)
+        self.assertEqual((self.local / '.git/index').read_bytes(), index)
+        self.assertEqual({name: (self.local / name).read_bytes() for name in files}, files)
+        self.assertEqual(git(self.local, 'status', '--porcelain'), '')
 
     def deploy_mirror(self, tag, source):
         marker = self.mirror / 'selfhost/build-source.json'
@@ -80,14 +141,66 @@ class TestNoNoRelease(unittest.TestCase):
             integrate(self.local, 'v3.8.18')
 
     def test_conflict_preserves_head_index_and_record(self):
+        self.prepare_release_conflicts()
         (self.local / 'tasks.txt').write_text('冲突的本地任务\n', encoding='utf-8')
         git(self.local, 'commit', '-am', '修改任务')
-        head = git(self.local, 'rev-parse', 'HEAD')
-        with self.assertRaises(RuntimeError):
-            integrate(self.local, 'v3.8.19')
-        self.assertEqual(git(self.local, 'rev-parse', 'HEAD'), head)
-        self.assertEqual(git(self.local, 'status', '--porcelain'), '')
-        self.assertEqual(json.loads((self.local / SOURCE).read_text(encoding='utf-8'))['commit'], self.previous)
+        self.assert_sync_conflict_preserves_checkout('tasks.txt')
+
+    def test_release_conflicts_preserve_both_sides_and_recompile_catalogs(self):
+        self.prepare_release_conflicts()
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertTrue(integrate(self.local, 'v3.8.19'))
+        self.assertIn('新版官方构建', output.getvalue())
+        self.assertEqual((self.local / BUILD).read_text(encoding='utf-8'), 'name: 原版\n步骤: NoNo构建\n')
+        changelog = (self.local / CHANGELOG).read_text(encoding='utf-8')
+        self.assertEqual(changelog, '# 更新说明\n\n## v3.8.19\n\n- 新版官方记录\n\n'
+                                   '## v3.8.18-xmod\n\n- NoNo记录\n\n## v3.8.18\n\n- 原版记录\n')
+        for path in CATALOGS:
+            with self.subTest(catalog=path):
+                catalog = polib.pofile(str(self.local / path))
+                self.assertEqual(catalog.metadata['Language-Team'], 'NoNo')
+                self.assertEqual(catalog.metadata['Last-Translator'], '新版官方')
+                entry = catalog.find('NoNo')
+                self.assertEqual((entry.comment, entry.tcomment, entry.flags, entry.previous_msgid),
+                                 ('保留提取注释', '保留翻译注释', ['python-format'], '旧标识'))
+                self.assertEqual(entry.occurrences, [('src/nono.py', '10')])
+                self.assertTrue(catalog.find('待确认').fuzzy)
+                self.assertEqual([item.msgid for item in catalog.obsolete_entries()], ['已废弃'])
+                translations = gettext.GNUTranslations(io.BytesIO((self.local / path).with_suffix('.mo').read_bytes()))
+                self.assertEqual(translations.pgettext('菜单', 'Open'), '开启')
+                self.assertEqual(translations.pgettext('状态', 'Open'), '可用')
+                self.assertEqual(translations.gettext('NoNo'), '本地翻译')
+                self.assertEqual(translations.npgettext('计数', 'apple', 'apples', 1), '一个苹果')
+                self.assertEqual(translations.npgettext('计数', 'apple', 'apples', 3), '多个苹果')
+                self.assertEqual(translations.gettext('待确认'), '待确认')
+                self.assertEqual(translations.gettext('已废弃'), '已废弃')
+
+    def test_divergent_translation_preserves_checkout(self):
+        self.prepare_release_conflicts()
+        path = CATALOGS[0]
+        catalog = polib.pofile(str(self.official / path))
+        catalog.find('Open', msgctxt='菜单').msgstr = '不同译文'
+        self.save_catalog(self.official, path, catalog)
+        git(self.official, 'commit', '-am', '上游修改相同译文')
+        git(self.official, 'tag', '-f', 'v3.8.19')
+        self.assert_sync_conflict_preserves_checkout('Open')
+
+    def test_divergent_release_notes_preserve_checkout(self):
+        self.prepare_release_conflicts()
+        for repo in (self.local, self.official):
+            target = repo / CHANGELOG
+            target.write_text(target.read_text(encoding='utf-8').replace('原版记录', repo.name), encoding='utf-8')
+            git(repo, 'commit', '-am', '修改同一版本说明')
+        git(self.official, 'tag', '-f', 'v3.8.19')
+        self.assert_sync_conflict_preserves_checkout('CHANGELOG.zh-CN.md / .*v3.8.18')
+
+    def test_deleted_catalog_is_not_restored_over_upstream_change(self):
+        self.prepare_release_conflicts()
+        path = CATALOGS[0]
+        git(self.local, 'rm', path, path[:-3] + '.mo')
+        git(self.local, 'commit', '-m', '删除目录')
+        self.assert_sync_conflict_preserves_checkout('需要人工处理')
 
     @patch('scripts.sync_upstream.release_complete')
     def test_tag_allocation_and_retry(self, complete):
