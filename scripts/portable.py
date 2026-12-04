@@ -1,6 +1,7 @@
 """生成已安装的 Windows 便携包，使用同一部署提交验收和发布。"""
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 from importlib import metadata
 import json
@@ -8,6 +9,7 @@ import os
 import re
 from pathlib import Path
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -153,9 +155,11 @@ def profile_for_local(path, mirror):
     content = (ROOT / "pyappify.yml").read_text(encoding="utf-8")
     if content.count(ORIGIN) != 1:
         raise ValueError("便携包必须配置自己的唯一更新源")
-    # 本地文件协议不支持 libgit2 的浅拉取；测试镜像只有本次构建的两个标签。
-    path.write_text(content.replace(ORIGIN, mirror).replace("keep_releases: 30", "keep_releases: null"),
-                    encoding="utf-8")
+    # 文件协议仅用于首次安装；Git 协议验收沿用正式频道的浅拉取设置。
+    content = content.replace(ORIGIN, mirror)
+    if mirror.startswith("file://"):
+        content = content.replace("keep_releases: 30", "keep_releases: null")
+    path.write_text(content, encoding="utf-8")
 
 
 def setup(folder, tag):
@@ -373,6 +377,41 @@ def pack(snapshot, folder, tag, output):
     return archive
 
 
+@contextmanager
+def serve_update_mirror(mirror):
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        port = listener.getsockname()[1]
+    # 直接启动监听进程，避免 Windows 的 git.exe 包装进程退出后遗留 daemon。
+    exec_path = git(mirror, "--exec-path")
+    if not exec_path:
+        raise RuntimeError("无法找到 Git 的服务端程序")
+    executable = Path(exec_path) / "git-daemon.exe"
+    repository = mirror / ".git"
+    command = [executable.as_posix(), "--export-all", "--strict-paths", "--reuseaddr", "--listen=127.0.0.1",
+               f"--port={port}", f"--base-path={mirror.parent.as_posix()}", repository.as_posix()]
+    log_path = mirror.parent / "update-mirror.log"
+    with log_path.open("wb") as log:
+        process = subprocess.Popen(command, cwd=mirror, stdout=log, stderr=log,
+                                   creationflags=subprocess.CREATE_NO_WINDOW)
+        try:
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                if process.poll() is not None:
+                    raise RuntimeError(f"本地更新镜像启动失败，日志：{log_path}")
+                try:
+                    with socket.create_connection(("127.0.0.1", port), timeout=0.2):
+                        break
+                except OSError:
+                    time.sleep(0.1)
+            else:
+                raise RuntimeError(f"本地更新镜像启动超时，日志：{log_path}")
+            yield f"git://127.0.0.1:{port}/{mirror.name}/.git"
+        finally:
+            process.terminate()
+            process.wait(timeout=10)
+
+
 def verify_update(archive, snapshot, folder, tag):
     from selfhost.versioning import branded_tag, require_version_tag, unbranded_tag
     revision = require_version_tag(tag, branded=True).revision + 1
@@ -389,27 +428,31 @@ def verify_update(archive, snapshot, folder, tag):
     write_json(team, {"name": "便携升级验证"})
     # 隔离镜像才建立这个测试版，正式部署工作树和正式 tag 都不作修改。
     mirror = folder.parent / "update-test-mirror"
-    git(folder.parent, "clone", "--quiet", "--depth=1", "--branch", tag, snapshot.as_uri(), str(mirror))
-    url = mirror.as_uri()
-    profile_for_local(mirror / "pyappify.yml", url)
-    git(mirror, "add", "--all")
-    git(mirror, "commit", "-m", "other: 验证便携更新")
-    git(mirror, "tag", candidate)
-    # 当前版本与下一版的来源都切至本次验收镜像，避免接触用户的生产频道。
-    profile_for_local(folder / "pyappify.yml", url)
-    profile_for_local(app / "working/pyappify.yml", url)
-    state = read_json(app / "app.json")
-    for profile in state["profiles"]:
-        profile["git_url"] = url
-    state["keep_releases"] = None
-    write_json(app / "app.json", state)
-    bare_git(app / "repo", "remote", "set-url", "origin", url)
-    verify_launcher(folder, candidate)
-    setup(folder, candidate)
-    probe(app)
-    verify_launcher(folder, candidate)
-    if read_json(team) != {"name": "便携升级验证"}:
-        raise RuntimeError("升级未保留工坊用户配置")
+    shutil.copytree(snapshot, mirror)
+    if git(mirror, "rev-parse", "--is-shallow-repository") == "true":
+        # 补齐服务端历史和旧 blob；单次 unshallow 仍可能留下部分克隆的缺失对象。
+        git(mirror, "fetch", "--unshallow", "--no-tags", "--filter=blob:none", ORIGIN, "refs/heads/main")
+        git(mirror, "fetch", "--refetch", "--no-tags", "--no-filter", ORIGIN, "refs/heads/main")
+    with serve_update_mirror(mirror) as url:
+        profile_for_local(mirror / "pyappify.yml", url)
+        git(mirror, "add", "--all")
+        git(mirror, "commit", "-m", "other: 验证便携更新")
+        git(mirror, "tag", candidate)
+        # 当前版本与下一版的来源都切至本次验收镜像，避免接触用户的生产频道。
+        profile_for_local(folder / "pyappify.yml", url)
+        profile_for_local(app / "working/pyappify.yml", url)
+        state = read_json(app / "app.json")
+        for profile in state["profiles"]:
+            profile["git_url"] = url
+        state["keep_releases"] = 30
+        write_json(app / "app.json", state)
+        bare_git(app / "repo", "remote", "set-url", "origin", url)
+        verify_launcher(folder, candidate)
+        setup(folder, candidate)
+        probe(app)
+        verify_launcher(folder, candidate)
+        if read_json(team) != {"name": "便携升级验证"}:
+            raise RuntimeError("升级未保留工坊用户配置")
 
 
 def main():
