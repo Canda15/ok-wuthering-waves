@@ -179,13 +179,26 @@ def probe(app):
     # 通过 Windows 查询当前进程映像，同时验证部署包与固定用户目录。
     code = """import ctypes, json, os, pathlib, sys
 import cv2, openvino, PySide6.QtCore, ok, pyappify
-from config import config
+from config import basic_config_option, config
 from src.gui.CharacterCodeTab import CharacterCodeTab
 from src.char.CustomCharLoader import load_team_char_class
 from src.nono.input_modes import NonoInteraction, PostMessageTestInteraction
 from src.task.RedeemCodeTask import RedeemCodeTask
 from ok.ui.qt.child_session.child_session_tab import ChildSessionTab
+from ok.util.config import Config
+from ok.util.GlobalConfig import (CREATE_DESKTOP_SHORTCUT, CREATE_START_MENU_SHORTCUT,
+                                  GlobalConfig, register_basic_options, shortcut_supported)
+from ok.util.shortcut import create_app_shortcut
 from pyappify.versions import is_release_version, sort_version_tags
+assert not hasattr(pyappify, 'create_shortcut') and not hasattr(pyappify, 'refresh_shortcuts')
+assert not shortcut_supported()
+assert create_app_shortcut({CREATE_DESKTOP_SHORTCUT: True, CREATE_START_MENU_SHORTCUT: True}) is None
+assert pathlib.Path(config['config_folder']).is_relative_to(os.environ['NONO_USER_DATA_ROOT'])
+Config.config_folder = config['config_folder']
+global_config = GlobalConfig(config['global_configs'])
+register_basic_options(global_config, enable_blur=True)
+for key in (CREATE_DESKTOP_SHORTCUT, CREATE_START_MENU_SHORTCUT):
+    assert global_config.config_options[basic_config_option.name].config_type[key]['hidden']
 assert config['windows']['interaction'] == [NonoInteraction, PostMessageTestInteraction]
 assert ['src.gui.CharacterCodeTab', 'CharacterCodeTab'] in config['custom_tabs']
 assert ['src.task.RedeemCodeTask', 'RedeemCodeTask'] in config['onetime_tasks']

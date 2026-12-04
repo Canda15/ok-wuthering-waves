@@ -1,3 +1,27 @@
+diff --git a/pyappify/__init__.py b/pyappify/__init__.py
+--- a/pyappify/__init__.py
++++ b/pyappify/__init__.py
+@@ -35,7 +35,7 @@
+     show_pyappify,
+ )
+ from .self_upgrade import upgrade
+-from .shortcut import create_shortcut, refresh_shortcuts
++# NoNo 便携包不提供自动快捷方式入口，ok-script 会隐藏相应设置并跳过创建。
+ from .updates import PIP_INDEX_URLS, get_pip_index_config, set_pip_index_url
+ from .updates import get_version_list, get_versions, is_local_checkout, update_to_version
+ from .updater_ui import can_show_window as can_show_updater, open_updater
+diff --git a/pyappify/standalone_updater.py b/pyappify/standalone_updater.py
+--- a/pyappify/standalone_updater.py
++++ b/pyappify/standalone_updater.py
+@@ -173,7 +173,7 @@
+ 
+     progress(STEP_RESTART, STATUS_ACTIVE, "Starting the app")
+     process = relaunch(job, version_environment(job), log)
+-    refresh_shortcuts(job, log)
++    # NoNo 便携包更新后也不自动创建或改写用户的快捷方式。
+     progress(STEP_RESTART, STATUS_DONE if process else STATUS_SKIPPED)
+     log.info("Updated to %s.", version)
+     return True
 diff --git a/pyappify/versions.py b/pyappify/versions.py
 --- a/pyappify/versions.py
 +++ b/pyappify/versions.py
