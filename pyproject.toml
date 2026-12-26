@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77", "cython>=3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ok-ww"
+version = "0.0.1"
+requires-python = ">=3.11"
+dependencies = [
+    "dulwich==1.2.21",
+    "mcp==2.3.0",
+    "ok-script[ocr,qt]==3.0.34",
+    "ok-pyside-minimal==6.12.0.post2",
+    "onnxocr-ppocrv6>=0.0.1",
+    "ok-opencv-minimal==5.1.0.95",
+    "OpenCC==1.2.0",
+    "openvino-minimal==2026.5.1",
+    "pyappify[standalone]==1.0.30"
+]
+
+[project.optional-dependencies]
+dev = [
+    "polib",
+    "pytest",
+    "PyYAML==6.0.3",
+]
+docs = [
+    "mkdocs-material>=9.5,<10",
+]
+web-test = [
+    "ok-script==3.0.34",
+]

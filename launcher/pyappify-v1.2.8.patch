@@ -1,0 +1,90 @@
+diff --git a/src-tauri/src/git.rs b/src-tauri/src/git.rs
+index 2a13583..3b0aa8f 100644
+--- a/src-tauri/src/git.rs
++++ b/src-tauri/src/git.rs
+@@ -101,6 +101,8 @@ struct VersionKey {
+     number: Option<u64>,
+     /// The prerelease word when it is none of the known ones, else empty.
+     word: String,
++    // 同一上游版本先发布品牌首版，再按数字发布修订。
++    brand_revision: Option<u64>,
+ }
+ 
+ impl VersionKey {
+@@ -198,6 +200,23 @@ pub fn version_without_prefix(tag_name: &str) -> Option<&str> {
+ }
+ 
+ fn parse_version_tag(tag_name: &str) -> Option<VersionKey> {
++    static BRAND_BASE: Lazy<Regex> = Lazy::new(|| {
++        Regex::new(r"^v?[0-9]+\.[0-9]+\.[0-9]+(?:[-.](?:alpha|beta|rc)(?:\.[0-9]+)?)?$").unwrap()
++    });
++    let (tag_name, brand_revision) = match tag_name.split_once("-xmod") {
++        Some((base, "")) => (base, Some(0)),
++        Some((base, suffix)) => {
++            let revision = suffix.strip_prefix('.')?;
++            if revision.starts_with('0') || !revision.bytes().all(|byte| byte.is_ascii_digit()) {
++                return None;
++            }
++            (base, Some(revision.parse().ok()?))
++        }
++        None => (tag_name, None),
++    };
++    if brand_revision.is_some() && !BRAND_BASE.is_match(tag_name) {
++        return None;
++    }
+     let caps = VERSION_REGEX.captures(tag_name)?;
+     let numbers = caps
+         .get(3)?
+@@ -229,6 +248,7 @@ fn parse_version_tag(tag_name: &str) -> Option<VersionKey> {
+         rank,
+         number,
+         word: if rank == OTHER_RANK { word } else { String::new() },
++        brand_revision,
+     })
+ }
+ 
+diff --git a/src/versions.ts b/src/versions.ts
+index 9a52a59..b5557ec 100644
+--- a/src/versions.ts
++++ b/src/versions.ts
+@@ -6,6 +6,7 @@ type ParsedVersion = {
+     rank: number;
+     number: number;
+     word: string;
++    brandRevision: bigint;
+ };
+ 
+ // The tag format and ordering of parse_version_tag in src-tauri/src/git.rs, also used
+@@ -22,7 +23,11 @@ const WORD_RANK: Record<string, number> = {
+ const COMMIT_RE = /^[0-9a-f]{7,40}$/i;
+ 
+ const parseVersion = (version: string): ParsedVersion | null => {
+-    const match = version.match(VERSION_RE);
++    const brand = /-xmod(?:\.([1-9]\d*))?$/.exec(version);
++    if (!brand && version.includes('-xmod')) return null;
++    const base = brand ? version.slice(0, brand.index) : version;
++    if (brand && !/^v?\d+\.\d+\.\d+(?:[-.](?:alpha|beta|rc)(?:\.\d+)?)?$/.test(base)) return null;
++    const match = base.match(VERSION_RE);
+     if (!match) return null;
+     const numbers = match[3].split('.').map(Number);
+     if (numbers.length === 1 && !match[2]) return null;
+@@ -30,7 +35,8 @@ const parseVersion = (version: string): ParsedVersion | null => {
+     numbers.forEach((value, index) => { parts[index] = value; });
+     const word = match[4] ? match[4].toLowerCase() : '';
+     const rank = word ? (WORD_RANK[word] ?? OTHER_RANK) : RELEASE_RANK;
+-    return {parts, rank, number: match[5] ? Number(match[5]) : -1, word: rank === OTHER_RANK ? word : ''};
++    return {parts, rank, number: match[5] ? Number(match[5]) : -1, word: rank === OTHER_RANK ? word : '',
++        brandRevision: BigInt(brand ? brand[1] || '0' : '-1')};
+ };
+ 
+ /** A commit version: an app without version tags lists its commits instead. */
+@@ -60,7 +66,8 @@ export const compareVersions = (v1: string, v2: string, order: readonly string[]
+     }
+     if (left.rank !== right.rank) return left.rank - right.rank;
+     if (left.number !== right.number) return left.number - right.number;
+-    return left.word < right.word ? -1 : left.word > right.word ? 1 : 0;
++    if (left.word !== right.word) return left.word < right.word ? -1 : 1;
++    return left.brandRevision < right.brandRevision ? -1 : left.brandRevision > right.brandRevision ? 1 : 0;
+ };
+ 
+ /** A release (or post release) tag, or a commit version. */

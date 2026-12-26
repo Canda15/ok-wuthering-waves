@@ -1,0 +1,56 @@
+diff --git a/pyappify/__init__.py b/pyappify/__init__.py
+--- a/pyappify/__init__.py
++++ b/pyappify/__init__.py
+@@ -35,7 +35,7 @@
+     show_pyappify,
+ )
+ from .self_upgrade import upgrade
+-from .shortcut import create_shortcut, refresh_shortcuts
++# NoNo 便携包不提供自动快捷方式入口，ok-script 会隐藏相应设置并跳过创建。
+ from .updates import PIP_INDEX_URLS, get_pip_index_config, set_pip_index_url
+ from .updates import get_version_list, get_versions, is_local_checkout, update_to_version
+ from . import _package_install
+diff --git a/pyappify/standalone_updater.py b/pyappify/standalone_updater.py
+--- a/pyappify/standalone_updater.py
++++ b/pyappify/standalone_updater.py
+@@ -173,7 +173,7 @@
+ 
+     progress(STEP_RESTART, STATUS_ACTIVE, "Starting the app")
+     process = relaunch(job, version_environment(job), log)
+-    refresh_shortcuts(job, log)
++    # NoNo 便携包更新后也不自动创建或改写用户的快捷方式。
+     progress(STEP_RESTART, STATUS_DONE if process else STATUS_SKIPPED)
+     log.info("Updated to %s.", version)
+     return True
+diff --git a/pyappify/versions.py b/pyappify/versions.py
+--- a/pyappify/versions.py
++++ b/pyappify/versions.py
+@@ -1,5 +1,7 @@
+ """Version comparison and update-note helpers."""
+ import re
++
++from .nono_versioning import parse_version_tag as parse_nono_tag
+ 
+ # Version tags, parsed and ordered the same way as the launcher
+ # (src-tauri/src/git.rs, src/versions.ts) and pyappify-action (versions.js):
+@@ -37,6 +39,10 @@ _COMMIT_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
+ 
+ 
+ def _parse_version_tag(tag_name):
++    if tag_name and "-xmod" in tag_name:
++        if not parse_nono_tag(tag_name):
++            return None
++        tag_name = tag_name.split("-xmod", 1)[0]
+     match = _VERSION_TAG_RE.match(tag_name or "")
+     if not match:
+         return None
+@@ -57,7 +63,8 @@ def version_tag_key(tag_name):
+     rank = _WORD_RANK.get(word, _OTHER_RANK) if word else _RELEASE_RANK
+     # A missing prerelease number sorts before any number, like Rust's Option.
+     number_key = -1 if number is None else int(number)
+-    return tuple(parts) + (rank, number_key, word if rank == _OTHER_RANK else "")
++    branded = parse_nono_tag(tag_name) if "-xmod" in tag_name else None
++    return tuple(parts) + (rank, number_key, word if rank == _OTHER_RANK else "", branded.revision if branded else -1)
+ 
+ 
+ def version_without_prefix(tag_name):

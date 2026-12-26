@@ -1,0 +1,98 @@
+name: 发布 NoNo 便携版
+run-name: 发布 ${{ github.ref_name }}
+
+on:
+  push:
+    tags: ['v*-xmod*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nono-release
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: '1'
+  RELEASE_TAG: ${{ github.ref_name }}
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: 固定源码换行
+        shell: pwsh
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: 核对标签并安装固定依赖
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -ne 'tag') { throw '请从已经创建的 xmod 标签运行。' }
+          python -m selfhost.versioning --new-release $env:RELEASE_TAG
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m venv .venv
+          # 上游发行说明脚本会导入 yaml，仅构建环境需要此依赖。
+          ./.venv/Scripts/python.exe -m pip install --no-deps -r requirements.txt PyYAML==6.0.3
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: 构建、解压并验证更新
+        shell: pwsh
+        run: ./scripts/build_portable.ps1 -Tag $env:RELEASE_TAG -ReleaseHistory
+
+      - name: 发布通过验收的相同部署提交
+        env:
+          GH_TOKEN: ${{ secrets.UPDATE_TOKEN }}
+        shell: pwsh
+        run: |
+          if (-not $env:GH_TOKEN) { throw '更新镜像发布需要配置 UPDATE_TOKEN。' }
+          $snapshot = Get-Content -Raw -LiteralPath 'dist/snapshot-path.txt'
+          $repo = 'https://github.com/Canda15/nono-update.git'
+          gh auth setup-git
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $ref = "refs/tags/$env:RELEASE_TAG"
+          $existing = git -C $snapshot ls-remote --refs $repo $ref
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($existing) {
+            $existingId = ($existing -split '\s+')[0]
+            if ((git -C $snapshot rev-parse $ref) -ne $existingId) { throw '此标签的更新源在构建期间发生了变化。' }
+          } else {
+            git -C $snapshot push --atomic $repo 'HEAD:refs/heads/main' "${ref}:${ref}"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: 创建或补全 GitHub 发行页
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY *> $null
+          $exists = $LASTEXITCODE -eq 0
+          $preview = @()
+          if ($env:RELEASE_TAG -match '[-.](alpha|beta|rc)(\.|-xmod)') { $preview = @('--prerelease') }
+          $assets = @('dist/NoNo-win32-portable.zip', 'dist/NoNo-win32-sha256.txt')
+          if ($exists) {
+            $isPreview = ($preview.Count -gt 0).ToString().ToLowerInvariant()
+            gh release edit $env:RELEASE_TAG "--prerelease=$isPreview" --draft=false --notes-file dist/release-notes.md --repo $env:GITHUB_REPOSITORY
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            gh release upload $env:RELEASE_TAG @assets --clobber --repo $env:GITHUB_REPOSITORY
+          } else {
+            gh release create $env:RELEASE_TAG @assets --verify-tag @preview --notes-file dist/release-notes.md --title $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
